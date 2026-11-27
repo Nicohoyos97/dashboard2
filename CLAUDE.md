@@ -134,6 +134,17 @@ Two things to know before you touch a color here.
 
 When the brand docs and this code disagree, the code wins — it's what clients are looking at today — but say which one you moved. The two standing exceptions are both accessibility, both documented in `../CLAUDE.md §6`, and there the docs win on purpose.
 
+### 5.2 A second client of this database: the admin at admin.hoyosbaker.com (since 2026-11-26)
+
+The firm's admin work — panel, clients, documents, upload, account requests, audit — also runs in the unified admin, `../hoyosbaker-voice/apps/dashboard`, under `/bookkeeping/*`. It signs the firm user into **this** Supabase project with its own cookie (`sb-bizgrowth-auth-token`), insists on aal2 and a `firm_memberships` row as the portal does, and reads and writes through RLS as that user. The service role there (`BIZGROWTH_SUPABASE_SERVICE_ROLE_KEY` on the Vercel project `dashboard`) does two things only: insert into `audit_logs` (with `metadata.via = 'admin.hoyosbaker.com'`) and call `consume_rate_limit`.
+
+So a change here can break it. Update the admin in the same change when you touch:
+- the tables it uses: `firm_memberships`, `profiles`, `clients`, `business_entities`, `entity_memberships`, `documents`, `document_versions`, `document_processing_jobs`, `account_requests`, `audit_logs`, the `documents` storage bucket and the `consume_rate_limit` RPC;
+- `lib/documents/types.ts`, which is copied verbatim to `apps/dashboard/lib/bizgrowth/document-types.ts` there;
+- this project's keys. Rotating the anon or service key means updating the three `*BIZGROWTH*` variables on that Vercel project too.
+
+Auth → URL Configuration lists `https://admin.hoyosbaker.com/bookkeeping/callback` as a redirect URL for Google sign-in. The Site URL stays `app.hoyosbaker.com`.
+
 ---
 
 ## 6. Common commands
