@@ -156,10 +156,13 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# Uncomment to customize email template
-# [auth.email.template.invite]
-# subject = "You have been invited"
-# content_path = "./supabase/templates/invite.html"
+# The client invitation, in the language the firm picked (user metadata
+# `locale`, set by inviteUserByEmail in lib/firm/onboarding.ts and members.ts).
+# The cloud project does not read this file: the same subject and HTML are
+# pasted in Authentication → Emails → Invite user.
+[auth.email.template.invite]
+subject = "{{ if eq .Data.locale \"es\" }}Tu invitación al portal de Hoyos Baker{{ else }}Your invitation to the Hoyos Baker client portal{{ end }}"
+content_path = "./supabase/templates/invite.html"
 
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="{{ if eq .Data.locale "es" }}es{{ else }}en{{ end }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ if eq .Data.locale "es" }}Tu invitación al portal de Hoyos Baker{{ else }}Your invitation to the Hoyos Baker client portal{{ end }}</title>
+</head>
+<!--
+  Supabase Auth: "Invite user" template (Authentication → Emails → Invite user).
+  One template, two languages: the firm picks the client's language when it
+  invites them, and inviteUserByEmail sends it as user metadata
+  (lib/firm/onboarding.ts, lib/firm/members.ts), so it reads here as
+  .Data.locale. Anything that is not "es" gets English. .Data.full_name is the
+  name the firm typed. Colors are inline because email clients drop <style>:
+  they are the brand values (#2563eb is the blue for a fill with a white label).
+-->
+<body style="margin:0;padding:0;background:#f4f6fa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0c1530">
+{{ if eq .Data.locale "es" }}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Crea tu contraseña y entra a tu portal: tus reportes, tus impuestos y Nick, en un solo lugar.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#f4f6fa">
+  <tr><td align="center" style="padding:28px 16px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;border-collapse:separate;border-spacing:0;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e3e7ef">
+      <tr><td style="padding:32px 32px 6px;font-size:15.5px;line-height:1.6;color:#0c1530">
+        <p style="margin:0 0 14px">{{ if .Data.full_name }}Hola, {{ .Data.full_name }}:{{ else }}Hola:{{ end }}</p>
+        <p style="margin:0 0 22px">Ya está lista tu cuenta en el portal de clientes de Hoyos Baker. Crea tu contraseña para entrar.</p>
+        <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 26px"><tr><td style="background:#2563eb;border-radius:10px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 24px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none">Activar mi cuenta →</a></td></tr></table>
+      </td></tr>
+      <tr><td style="padding:0 32px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;background:#f4f7fd;border:1px solid #dfe6f5;border-radius:16px;overflow:hidden">
+          <tr><td style="padding:16px 20px 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2563eb">En tu portal</td></tr>
+          <tr><td style="padding:4px 20px 4px;font-size:14.5px;line-height:1.5;color:#0c1530"><strong>Tus reportes.</strong> <span style="color:#3d475c">P&amp;L, balance general y gastos, según tu plan.</span></td></tr>
+          <tr><td style="padding:6px 20px 4px;font-size:14.5px;line-height:1.5;color:#0c1530"><strong>Tus impuestos.</strong> <span style="color:#3d475c">Lo que debes, cuándo vence y lo que ya pagaste.</span></td></tr>
+          <tr><td style="padding:6px 20px 16px;font-size:14.5px;line-height:1.5;color:#0c1530"><strong>Nick, tu asistente.</strong> <span style="color:#3d475c">Pregúntale por tus números y ves de dónde sale cada cifra.</span></td></tr>
+        </table>
+      </td></tr>
+      <tr><td style="padding:24px 32px 6px;font-size:15.5px;line-height:1.6;color:#0c1530">
+        <p style="margin:0 0 22px;font-size:14px;color:#4a5468">El botón es solo para ti y se puede usar una vez. Si ya no funciona, escríbenos a <a href="mailto:nicolas.hoyos@hoyosbaker.com" style="color:#2563eb;text-decoration:none">nicolas.hoyos@hoyosbaker.com</a> y te mandamos otro.</p>
+        <p style="margin:0 0 2px">Nicolás Hoyos</p>
+        <p style="margin:0 0 26px;color:#4a5468;font-size:14px">Hoyos Baker · <a href="https://hoyosbaker.com/es" style="color:#2563eb;text-decoration:none">hoyosbaker.com</a></p>
+      </td></tr>
+      <tr><td style="padding:16px 32px 20px;border-top:1px solid #e9ecf2;font-size:12px;line-height:1.5;color:#7a8396">Hoyos &amp; Baker Consulting LLC · Recibes este correo porque te invitamos al portal de clientes. Si no esperabas esta invitación, ignórala.</td></tr>
+    </table>
+  </td></tr>
+</table>
+{{ else }}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Set your password and step into your portal: your reports, your taxes and Nick, in one place.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#f4f6fa">
+  <tr><td align="center" style="padding:28px 16px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;border-collapse:separate;border-spacing:0;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e3e7ef">
+      <tr><td style="padding:32px 32px 6px;font-size:15.5px;line-height:1.6;color:#0c1530">
+        <p style="margin:0 0 14px">{{ if .Data.full_name }}Hi {{ .Data.full_name }},{{ else }}Hi,{{ end }}</p>
+        <p style="margin:0 0 22px">Your account in the Hoyos Baker client portal is ready. Set your password to get in.</p>
+        <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 26px"><tr><td style="background:#2563eb;border-radius:10px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 24px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none">Activate my account →</a></td></tr></table>
+      </td></tr>
+      <tr><td style="padding:0 32px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;background:#f4f7fd;border:1px solid #dfe6f5;border-radius:16px;overflow:hidden">
+          <tr><td style="padding:16px 20px 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2563eb">In your portal</td></tr>
+          <tr><td style="padding:4px 20px 4px;font-size:14.5px;line-height:1.5;color:#0c1530"><strong>Your reports.</strong> <span style="color:#3d475c">P&amp;L, balance sheet and expenses, depending on your plan.</span></td></tr>
+          <tr><td style="padding:6px 20px 4px;font-size:14.5px;line-height:1.5;color:#0c1530"><strong>Your taxes.</strong> <span style="color:#3d475c">What you owe, when it's due and what you've already paid.</span></td></tr>
+          <tr><td style="padding:6px 20px 16px;font-size:14.5px;line-height:1.5;color:#0c1530"><strong>Nick, your assistant.</strong> <span style="color:#3d475c">Ask about your numbers and see where each figure comes from.</span></td></tr>
+        </table>
+      </td></tr>
+      <tr><td style="padding:24px 32px 6px;font-size:15.5px;line-height:1.6;color:#0c1530">
+        <p style="margin:0 0 22px;font-size:14px;color:#4a5468">The button is just for you and works once. If it stops working, write to <a href="mailto:nicolas.hoyos@hoyosbaker.com" style="color:#2563eb;text-decoration:none">nicolas.hoyos@hoyosbaker.com</a> and we'll send you a new one.</p>
+        <p style="margin:0 0 2px">Nicolás Hoyos</p>
+        <p style="margin:0 0 26px;color:#4a5468;font-size:14px">Hoyos Baker · <a href="https://hoyosbaker.com" style="color:#2563eb;text-decoration:none">hoyosbaker.com</a></p>
+      </td></tr>
+      <tr><td style="padding:16px 32px 20px;border-top:1px solid #e9ecf2;font-size:12px;line-height:1.5;color:#7a8396">Hoyos &amp; Baker Consulting LLC · You're getting this email because we invited you to the client portal. If you weren't expecting it, you can ignore it.</td></tr>
+    </table>
+  </td></tr>
+</table>
+{{ end }}
+</body>
+</html>
