@@ -4,8 +4,8 @@
 // password field with show/hide, the signup strength meter, and inline icons.
 // Used by AuthForm, ResetPasswordForm, and ForgotPasswordForm so styling stays
 // in sync. Input ids are preserved (#email, #password, …) — the e2e relies on them.
-import { useTranslations } from 'next-intl';
 import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { UseFormRegisterReturn } from 'react-hook-form';
 
@@ -18,7 +18,7 @@ export function useIssueMessage(): (issue: AuthIssue | null) => string | true {
 }
 
 export const fieldClass =
-  'h-12 w-full rounded-xl border border-line bg-card px-4 text-ui text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 hover:border-muted-ink/60 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:opacity-60';
+  'h-11 w-full rounded-xl border border-line bg-card px-4 text-ui text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 hover:border-muted-ink/60 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:opacity-60 lg:h-12';
 
 export function Field({
   id,
@@ -34,8 +34,8 @@ export function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mb-4">
-      <div className="mb-1.5 flex items-center justify-between gap-3">
+    <div className="mb-2.5 lg:mb-4">
+      <div className="mb-1 flex items-center justify-between gap-3 lg:mb-1.5">
         <label htmlFor={id} className="text-ink text-ui font-semibold">
           {label}
         </label>
@@ -43,7 +43,7 @@ export function Field({
       </div>
       {children}
       {error && (
-        <p role="alert" className="mt-1.5 px-1 text-small text-danger">
+        <p role="alert" className="text-small text-danger mt-1.5 px-1">
           {error}
         </p>
       )}
@@ -71,7 +71,10 @@ export function PasswordField({
   return (
     <Field id={id} label={label} action={action} error={error}>
       <div className="relative">
-        <LockKeyhole className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2" aria-hidden="true" />
+        <LockKeyhole
+          className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2"
+          aria-hidden="true"
+        />
         <input
           id={id}
           type={show ? 'text' : 'password'}
@@ -87,7 +90,11 @@ export function PasswordField({
           aria-pressed={show}
           className="text-muted-foreground hover:bg-paper hover:text-foreground absolute top-1/2 right-4 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full transition"
         >
-          {show ? <EyeOff className="size-[18px]" aria-hidden="true" /> : <Eye className="size-[18px]" aria-hidden="true" />}
+          {show ? (
+            <EyeOff className="size-[18px]" aria-hidden="true" />
+          ) : (
+            <Eye className="size-[18px]" aria-hidden="true" />
+          )}
         </button>
       </div>
     </Field>
@@ -116,7 +123,7 @@ export function StrengthMeter({ value }: { value: string }) {
           />
         ))}
       </div>
-      <div className="text-muted-foreground mt-1.5 flex justify-between text-micro font-medium tracking-[0.08em] uppercase">
+      <div className="text-muted-foreground text-micro mt-1.5 flex justify-between font-medium tracking-[0.08em] uppercase">
         <span>{t('strengthLabel')}</span>
         <b className="text-foreground font-semibold">
           {t(STRENGTH_KEYS[strength] ?? 'strengthTooShort')}
@@ -130,7 +137,7 @@ export function ErrorBanner({ message }: { message: string }) {
   return (
     <div
       role="alert"
-      className="mb-4 rounded-[12px] border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3 text-ui text-danger"
+      className="text-ui text-danger mb-4 rounded-[12px] border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3"
     >
       {message}
     </div>

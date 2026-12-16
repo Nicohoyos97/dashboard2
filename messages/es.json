@@ -11,7 +11,7 @@
     "emailLabel": "Correo electrónico",
     "emailPlaceholder": "nombre@empresa.com",
     "passwordLabel": "Contraseña",
-    "keepSignedIn": "Mantener mi sesión iniciada",
+    "keepSignedIn": "No cerrar sesión",
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "checkEmailTitle": "Revisa tu correo",
     "valuePropTitle": "Toma el control de tu negocio",

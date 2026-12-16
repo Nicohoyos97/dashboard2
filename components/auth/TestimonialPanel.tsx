@@ -2,7 +2,6 @@
 
 import { Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 const REVIEW_COUNT = 3;
@@ -32,25 +31,11 @@ export function TestimonialPanel() {
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
       }}
-      className="relative hidden overflow-hidden rounded-[28px] lg:block"
+      // The photo and its scrim belong to AuthSplit, which shows them on a phone too;
+      // the reviews need the height only the side panel has, so they stay above `lg`.
+      className="absolute inset-x-0 bottom-0 z-10 hidden lg:block"
     >
-      {/* `1px` below the breakpoint: display:none does not stop a browser from fetching
-          an <img>, and `priority` preloads it, so a phone would download the photo it
-          never sees. This makes the smallest srcset candidate the one it picks. */}
-      <Image
-        src="/auth/business-owner.jpg"
-        alt=""
-        fill
-        priority
-        sizes="(min-width: 1024px) 40vw, 1px"
-        className="object-cover object-[44%_center]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/12 to-black/5"
-      />
-
-      <div className="absolute inset-x-0 bottom-0 z-10 p-4 text-white sm:p-6 lg:p-7 xl:p-9">
+      <div className="p-4 text-white sm:p-6 lg:p-7 xl:p-9">
         {/* Frosted card. What keeps the white text legible is the scrim beneath it, not
             the tint — so it still reads where backdrop-filter is unsupported and no blur
             lands. Measured worst case behind the quote: 5:1. */}
@@ -89,7 +74,7 @@ export function TestimonialPanel() {
                 </blockquote>
                 <div className="mt-5">
                   <p className="text-body font-semibold">{t(`testimonial${index + 1}Name`)}</p>
-                  <p className="mt-0.5 text-small text-white/75">
+                  <p className="text-small mt-0.5 text-white/75">
                     {t(`testimonial${index + 1}Role`)}
                   </p>
                 </div>

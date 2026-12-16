@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 
-import { AuthSplit } from './AuthSplit';
+import { AuthSplit, AuthTitle } from './AuthSplit';
 
 export function AuthScaffold({
   title,
@@ -22,20 +22,19 @@ export function AuthScaffold({
     <AuthSplit>
       <Link
         href="/signin"
-        className="text-muted-foreground hover:text-link mb-8 inline-flex items-center gap-1.5 text-ui font-semibold transition-colors"
+        className="text-muted-foreground hover:text-link text-ui mb-4 inline-flex items-center gap-1.5 font-semibold transition-colors lg:mb-8"
       >
         <BackArrow />
         {t('backToSignIn')}
       </Link>
 
-      <h1 className="text-ink text-hero leading-tight font-bold tracking-[-0.01em]">{title}</h1>
-      <p className="text-muted-foreground mt-1.5 mb-6 text-title leading-[1.5]">{lede}</p>
+      <AuthTitle title={title} lede={lede} />
 
-      {children}
+      <div className="mt-5 lg:mt-6">{children}</div>
 
-      {footer && <p className="text-muted-foreground mt-5 text-ui">{footer}</p>}
+      {footer && <p className="text-muted-foreground text-ui mt-5">{footer}</p>}
 
-      <footer className="border-line text-muted-foreground mt-10 flex flex-wrap justify-center gap-6 border-t pt-8 text-caption font-medium">
+      <footer className="border-line text-muted-foreground text-caption mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 border-t pt-4 font-medium lg:mt-10 lg:gap-x-6 lg:pt-8">
         <Link href="/privacy" className="hover:text-link transition-colors">
           {t('footerPrivacy')}
         </Link>

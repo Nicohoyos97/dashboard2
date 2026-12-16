@@ -1,14 +1,13 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import Image from 'next/image';
 import { useState } from 'react';
 
 import { Link } from '@/i18n/navigation';
 import { getStartedUrl } from '@/lib/auth/get-started';
 
 import { AuthForm } from './AuthForm';
-import { AuthSplit } from './AuthSplit';
+import { AuthSplit, AuthTitle } from './AuthSplit';
 import { SocialRow } from './SocialRow';
 
 // Sign-in, and only sign-in. Accounts are not self-serve — see
@@ -27,26 +26,12 @@ export function AuthExperience({
 
   return (
     <AuthSplit>
-      <Image
-        src="/brand/logo-wordmark.png"
-        alt="Hoyos Baker"
-        width={64}
-        height={64}
-        priority
-        className="mx-auto mb-5 size-16 rounded-full"
-      />
-
-      <h1 className="text-ink text-center text-hero leading-tight font-bold tracking-[-0.025em]">
-        {t('signinTitle')}
-      </h1>
-      <p className="text-muted-foreground mt-2 text-center text-body leading-relaxed">
-        {t('signinLede')}
-      </p>
+      <AuthTitle title={t('signinTitle')} lede={t('signinLede')} />
 
       {error && (
         <div
           role="alert"
-          className="mt-6 flex items-start justify-between gap-3 rounded-[12px] border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3 text-ui text-danger"
+          className="text-ui text-danger mt-4 flex items-start justify-between gap-3 rounded-[12px] border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3 lg:mt-6"
         >
           <span>{error}</span>
           <button
@@ -60,11 +45,11 @@ export function AuthExperience({
         </div>
       )}
 
-      <div className="mt-6">
+      <div className="mt-3.5 lg:mt-6">
         <SocialRow redirectTo={redirectTo} onError={setError} />
       </div>
 
-      <div className="text-muted-foreground before:bg-line after:bg-line my-6 flex items-center gap-4 text-caption font-medium tracking-[0.12em] uppercase before:h-px before:flex-1 after:h-px after:flex-1">
+      <div className="text-muted-foreground before:bg-line after:bg-line text-caption my-3 flex items-center gap-4 font-medium tracking-[0.12em] uppercase before:h-px before:flex-1 after:h-px after:flex-1 lg:my-6">
         {t('orWithEmail')}
       </div>
 
@@ -72,7 +57,7 @@ export function AuthExperience({
 
       {/* Out of the app and onto the marketing site's plans, so it is a plain
           <a>: no locale prefix of ours, no client router. */}
-      <p className="text-muted-foreground mt-6 text-center text-ui">
+      <p className="text-muted-foreground text-ui mt-3 text-center lg:mt-6">
         {t('noAccount')}{' '}
         <a
           href={getStartedUrl(locale)}
@@ -82,7 +67,7 @@ export function AuthExperience({
         </a>
       </p>
 
-      <footer className="border-line text-muted-foreground mt-10 flex flex-wrap justify-center gap-6 border-t pt-8 text-caption font-medium">
+      <footer className="border-line text-muted-foreground text-caption mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 border-t pt-3 font-medium lg:mt-10 lg:gap-x-6 lg:pt-8">
         <Link href="/privacy" className="hover:text-link transition-colors">
           {t('footerPrivacy')}
         </Link>
