@@ -94,7 +94,7 @@ Ten steps, named by role and defined in `app/globals.css` `@theme` as `--text-*`
 | `text-heading` | 18px | section headings, empty states, strip figures |
 | `text-stat` | 22px | figures on a phone, secondary figures |
 | `text-display` | 28px | page titles, headline figures from `sm` up |
-| `text-hero` | 32px | Nick's greeting, the sign-in headline from `lg` up (below it the headline is fluid, 24–28px, so it stays on one line beside the theme switch) |
+| `text-hero` | 32px | Nick's greeting, the sign-in headline from `lg` up (`text-display` on a phone) |
 
 - Page title: `text-display` / 700 / tracking -0.02em, with a `text-body` muted lede under it.
 - Card title: `text-title` / 600.

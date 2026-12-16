@@ -31,9 +31,9 @@ export function TestimonialPanel() {
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
       }}
-      // The photo and its scrim belong to AuthSplit, which shows them on a phone too;
-      // the reviews need the height only the side panel has, so they stay above `lg`.
-      className="absolute inset-x-0 bottom-0 z-10 hidden lg:block"
+      // The photo and its scrim belong to AuthSplit's side panel, which a phone does
+      // not show; this is the frosted card at its foot.
+      className="absolute inset-x-0 bottom-0 z-10"
     >
       <div className="p-4 text-white sm:p-6 lg:p-7 xl:p-9">
         {/* Frosted card. What keeps the white text legible is the scrim beneath it, not

@@ -93,7 +93,7 @@ export function AuthForm({
       <button
         type="submit"
         disabled={isPending}
-        className="bg-blue hover:bg-blue-hover focus-visible:ring-brand/35 text-body mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-6 font-semibold text-white shadow-sm transition outline-none focus-visible:ring-4 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-12"
+        className="bg-blue hover:bg-blue-hover focus-visible:ring-brand/35 text-body mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md px-6 font-semibold text-white shadow-sm transition outline-none focus-visible:ring-4 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-12"
       >
         {isPending ? (
           <>

@@ -18,7 +18,7 @@ export function useIssueMessage(): (issue: AuthIssue | null) => string | true {
 }
 
 export const fieldClass =
-  'h-11 w-full rounded-xl border border-line bg-card px-4 text-ui text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 hover:border-muted-ink/60 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:opacity-60 lg:h-12';
+  'h-11 w-full rounded-md border border-line bg-card px-4 text-ui text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 hover:border-muted-ink/60 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:opacity-60 lg:h-12';
 
 export function Field({
   id,
