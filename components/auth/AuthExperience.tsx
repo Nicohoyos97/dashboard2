@@ -3,11 +3,10 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { Link } from '@/i18n/navigation';
 import { getStartedUrl } from '@/lib/auth/get-started';
 
 import { AuthForm } from './AuthForm';
-import { AuthSplit, AuthTitle } from './AuthSplit';
+import { AuthFooter, AuthSplit, AuthTitle } from './AuthSplit';
 import { SocialRow } from './SocialRow';
 
 // Sign-in, and only sign-in. Accounts are not self-serve — see
@@ -67,17 +66,7 @@ export function AuthExperience({
         </a>
       </p>
 
-      <footer className="border-line text-muted-foreground text-caption mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 border-t pt-3 font-medium lg:mt-10 lg:gap-x-6 lg:pt-8">
-        <Link href="/privacy" className="hover:text-link transition-colors">
-          {t('footerPrivacy')}
-        </Link>
-        <Link href="/terms" className="hover:text-link transition-colors">
-          {t('footerTerms')}
-        </Link>
-        <Link href="/security" className="hover:text-link transition-colors">
-          {t('footerSecurity')}
-        </Link>
-      </footer>
+      <AuthFooter />
     </AuthSplit>
   );
 }

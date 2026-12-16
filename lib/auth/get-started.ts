@@ -13,3 +13,16 @@ import { FIRM } from '@/lib/reports/brand';
 export function getStartedUrl(locale: string): string {
   return `${FIRM.siteUrl}${locale === 'es' ? '/es' : ''}/get-started/bookkeeping?start=plans`;
 }
+
+// The privacy policy and the terms live on the marketing site, not in the
+// portal (owner's decision, 2026-12-15: the sign-in footer linked to /privacy,
+// /terms and /security here, and all three were 404s). The slugs are translated
+// there, so each locale names its own path.
+const LEGAL_PATHS = {
+  privacy: { en: '/privacy', es: '/es/privacidad' },
+  terms: { en: '/terms', es: '/es/terminos' },
+} as const;
+
+export function legalUrl(page: keyof typeof LEGAL_PATHS, locale: string): string {
+  return `${FIRM.siteUrl}${LEGAL_PATHS[page][locale === 'es' ? 'es' : 'en']}`;
+}

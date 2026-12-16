@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 
-import { AuthSplit, AuthTitle } from './AuthSplit';
+import { AuthFooter, AuthSplit, AuthTitle } from './AuthSplit';
 
 export function AuthScaffold({
   title,
@@ -34,17 +34,7 @@ export function AuthScaffold({
 
       {footer && <p className="text-muted-foreground text-ui mt-5">{footer}</p>}
 
-      <footer className="border-line text-muted-foreground text-caption mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 border-t pt-4 font-medium lg:mt-10 lg:gap-x-6 lg:pt-8">
-        <Link href="/privacy" className="hover:text-link transition-colors">
-          {t('footerPrivacy')}
-        </Link>
-        <Link href="/terms" className="hover:text-link transition-colors">
-          {t('footerTerms')}
-        </Link>
-        <Link href="/security" className="hover:text-link transition-colors">
-          {t('footerSecurity')}
-        </Link>
-      </footer>
+      <AuthFooter />
     </AuthSplit>
   );
 }

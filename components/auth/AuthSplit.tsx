@@ -1,7 +1,8 @@
 import { ArrowLeft } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 
+import { legalUrl } from '@/lib/auth/get-started';
 import { FIRM } from '@/lib/reports/brand';
 
 import { ThemeToggle } from '../theme/ThemeToggle';
@@ -102,5 +103,22 @@ export function AuthTitle({ title, lede }: { title: React.ReactNode; lede: strin
         {lede}
       </p>
     </>
+  );
+}
+
+// The legal links under every auth screen. Out of the app and onto the marketing
+// site, where the policies live, so they are plain <a>s: no client router.
+export function AuthFooter() {
+  const t = useTranslations('Auth');
+  const locale = useLocale();
+  return (
+    <footer className="border-line text-muted-foreground text-caption mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t pt-3 font-medium lg:mt-10 lg:pt-8">
+      <a href={legalUrl('privacy', locale)} className="hover:text-link transition-colors">
+        {t('footerPrivacy')}
+      </a>
+      <a href={legalUrl('terms', locale)} className="hover:text-link transition-colors">
+        {t('footerTerms')}
+      </a>
+    </footer>
   );
 }
