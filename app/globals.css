@@ -399,3 +399,32 @@
     font-size: 16px;
   }
 }
+
+/*
+ * iOS Safari draws a native date field at a width of its own — about 204px on
+ * an iPhone — and ignores the `width: 100%` it is given. The report period's
+ * From and To share a phone's row at about 180px each, so on an iPhone they
+ * ran past the right edge of the screen (2026-12-16). Without the native
+ * appearance the field takes the width it is given and a tap still opens the
+ * system calendar; `min-width: 0` lets it shrink inside a flex row. Once the
+ * appearance is gone iOS centres the date, so it is put back at the start,
+ * where every other field has its text.
+ *
+ * Scoped to iOS and iPadOS: `-webkit-touch-callout` is supported by no other
+ * engine, so desktop browsers and Android keep their own calendar icon.
+ * Unlayered, like the rule above, so it wins over the utilities on the field.
+ */
+@supports (-webkit-touch-callout: none) {
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='month'],
+  input[type='time'] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+  }
+
+  input::-webkit-date-and-time-value {
+    text-align: start;
+  }
+}
