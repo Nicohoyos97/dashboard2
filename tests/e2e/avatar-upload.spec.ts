@@ -26,7 +26,7 @@ test.describe('profile photo', () => {
     await page.goto('/settings/profile');
     // The form will not save a profile without a name, and a fixture user has none.
     await page.locator('#fullName').fill('Avatar Owner');
-    const picked = readFileSync('public/brand/icon.png'); // 512 × 512 PNG, ~110 kB
+    const picked = readFileSync('tests/fixtures/avatar-512.png'); // 512 × 512 PNG, ~110 kB
     await page.locator('input[type="file"]').setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: picked });
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByText('Saved.')).toBeVisible();

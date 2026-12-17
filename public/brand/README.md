@@ -10,12 +10,12 @@ The wordmark is the stacked lockup: **"Hoyos"** in navy `#0b1a3a` over
 
 | Filename | Purpose | Dimensions | Format | Background |
 |---|---|---|---|---|
-| `bizgrowth-lockup.png` | **Dashboard logo** — the sidebar and mobile bar of both portals (renders 32px tall, 24px compact) | 445×107 today; ≥2× the render height | PNG | **Transparent** |
-| `bizgrowth-lockup-dark.png` | Dark-surface variant ("By Hoyos" in white). `Brand.tsx` renders both and CSS shows one, so neither theme ever paints the wrong artwork | 442×107 today; ≥2× the render height | PNG | **Transparent** |
-| `bizgrowth-mark.png` | **Mobile logo** — the capybara alone, in the compact top bar of both portals (renders 40px). One artwork for both themes: the illustration reads on paper and on navy | 512×512 today; ≥2× the render size | PNG | **Transparent** |
+| `client-portal-lockup.png` | **Dashboard logo** — the stacked Hoyos Baker · Client Portal lockup the owner supplied (2026-12-17), in the sidebar and drawer of both portals (renders 56px tall, ~134px wide) | 355×148 today; ≥2× the render height | PNG | **Transparent** |
+| `client-portal-lockup-dark.png` | Dark-surface variant: HOYOS in white, both blues lifted to the dark link blue `#60a5fa`, the yellow unchanged. `Brand.tsx` renders both and CSS shows one, so neither theme ever paints the wrong artwork | 355×148 | PNG | **Transparent** |
+| `client-portal-mark.png` / `client-portal-mark-dark.png` | **Mobile logo** — the stairs and the dot alone, cropped from the lockup, in the compact top bar of both portals (renders 40px). Two variants because the dot is the blue the dark lockup lifts | 125×125; ≥2× the render size | PNG | **Transparent** |
 | `logo-wordmark.png` | Sign-in `BrandMark` (renders ~96px tall) | ~480×480 (≥2× the render size) | PNG | **Transparent** |
 | `logo-wordmark-dark.png` | Optional — wordmark for dark/navy surfaces (Baker stays blue, "Hoyos" in paper `#f3ece0`) | ~480×480 | PNG | **Transparent** |
-| `icon.png` | Favicon / app-icon source — the meditating capybara. `/favicon.ico` (16/32/48) and `apple-icon.png` (180, on paper) are generated from it; all three are declared in `metadata.icons` in `app/[locale]/layout.tsx` | 512×512 square | PNG | Transparent |
+| `icon.png` | Favicon / app-icon source — the staircase mark, the same artwork hoyosbaker.com serves as its `favicon.png` (500 px there, centred on 512 here). `/favicon.ico` (16/32/48) is generated from it; `apple-icon.png` is the site's own `apple-touch-icon.png` (180, on white). All three are declared in `metadata.icons` in `app/[locale]/layout.tsx` | 512×512 square | PNG | Transparent |
 | `og-image.png` | Optional — social/link preview (Phase 7) | 1200×630 | PNG | Solid paper `#f3ece0` |
 
 ## Specs
