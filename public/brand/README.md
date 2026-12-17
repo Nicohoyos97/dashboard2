@@ -10,7 +10,7 @@ The wordmark is the stacked lockup: **"Hoyos"** in navy `#0b1a3a` over
 
 | Filename | Purpose | Dimensions | Format | Background |
 |---|---|---|---|---|
-| `client-portal-lockup.png` | **Dashboard logo** — the stacked Hoyos Baker · Client Portal lockup the owner supplied (2026-12-17), in the sidebar and drawer of both portals (renders 56px tall, ~134px wide) | 355×148 today; ≥2× the render height | PNG | **Transparent** |
+| `client-portal-lockup.png` | **Dashboard logo** — the stacked Hoyos Baker · Client Portal lockup the owner supplied (2026-12-17), in the sidebar and drawer of both portals (renders 40px tall, ~96px wide) | 355×148 today; ≥2× the render height | PNG | **Transparent** |
 | `client-portal-lockup-dark.png` | Dark-surface variant: HOYOS in white, both blues lifted to the dark link blue `#60a5fa`, the yellow unchanged. `Brand.tsx` renders both and CSS shows one, so neither theme ever paints the wrong artwork | 355×148 | PNG | **Transparent** |
 | `client-portal-mark.png` / `client-portal-mark-dark.png` | **Mobile logo** — the stairs and the dot alone, cropped from the lockup, in the compact top bar of both portals (renders 40px). Two variants because the dot is the blue the dark lockup lifts | 125×125; ≥2× the render size | PNG | **Transparent** |
 | `logo-wordmark.png` | Sign-in `BrandMark` (renders ~96px tall) | ~480×480 (≥2× the render size) | PNG | **Transparent** |

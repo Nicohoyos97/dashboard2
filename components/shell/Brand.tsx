@@ -5,8 +5,8 @@ import { Link } from '@/i18n/navigation';
 // Logo + optional portal badge, used by the sidebar and the mobile top bar of
 // both portals. The lockup is the stacked Hoyos Baker · Client Portal artwork
 // the owner supplied (2026-12-17), 355×148, so it is sized by height and left
-// to find its own width — at h-14 it comes to ~134 px, the width the BizGrowth
-// lockup it replaced took, well inside the 248 px sidebar.
+// to find its own width — at h-10 it comes to ~96 px. (It shipped at h-14,
+// ~134 px, and read far too big in the sidebar and the phone's drawer.)
 //
 // Both variants render and CSS picks one: the theme lives in a class on <html>
 // applied before paint, so swapping in markup avoids the flash a JS-side
@@ -72,10 +72,10 @@ export function Brand({
               alt=""
               width={LOCKUP.width}
               height={LOCKUP.height}
-              // ~134 px at h-14: without `sizes` next/image offered the 640 and
+              // ~96 px at h-10: without `sizes` next/image offered the 640 and
               // 1080 px candidates for it.
-              sizes="134px"
-              className={`h-14 w-auto ${lockup.visibility}`}
+              sizes="96px"
+              className={`h-10 w-auto ${lockup.visibility}`}
             />
           ))}
       {badge && (
