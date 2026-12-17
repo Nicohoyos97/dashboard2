@@ -14,7 +14,8 @@ import { eyebrowClass, lineButtonSmClass } from './styles';
 // of a column at most 1360px wide (gutters of clamp(24px, 8vw, 140px), 12px on a
 // phone), a header with the HOYOS BAKER logo, and cells split by hairlines. On
 // larger screens the photo and a review fill the left cell (40%, flush with the
-// rules); the form sits on graph paper in the right one. On a phone there is no
+// rules); the form sits on the plain page in the right one, with no graph paper
+// (owner, 2026-12-17: "déjalo full blanco"). On a phone there is no
 // photo, and the whole screen still fits without scrolling.
 export function AuthSplit({ children }: { children: React.ReactNode }) {
   const t = useTranslations('Auth');
@@ -68,7 +69,7 @@ export function AuthSplit({ children }: { children: React.ReactNode }) {
             <TestimonialPanel />
           </aside>
 
-          <section className="graph-paper flex flex-1 items-center px-5 py-5 sm:px-10 lg:px-12 lg:py-10">
+          <section className="flex flex-1 items-center px-5 py-5 sm:px-10 lg:px-12 lg:py-10">
             <div className="mx-auto w-full max-w-[420px]">{children}</div>
           </section>
         </main>

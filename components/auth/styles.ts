@@ -6,8 +6,8 @@
 // 14px semibold, a flat fill with no shadow and no lift; hover changes the fill
 // and nothing else. Blue for the action (#2563eb, since white on #2d6cff is
 // 4.47:1), a 1px line for the second action. The line button is filled with the
-// page's own tone (white, or night in the dark theme), never transparent: the
-// graph paper would run through it (owner, 2026-12-17).
+// page's own tone (white, or night in the dark theme), never transparent
+// (owner, 2026-12-17).
 export const primaryButtonClass =
   'bg-blue hover:bg-blue-hover focus-visible:ring-brand/35 text-ui rounded-btn inline-flex h-11 w-full items-center justify-center gap-2 px-5 font-semibold text-white transition-colors outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-60';
 

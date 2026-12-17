@@ -230,27 +230,6 @@
   }
 }
 
-/* Graph paper, the ground of hoyosbaker.com (styles/framed.css): a faint line
-   every 12px and a firmer one every 48, drawn in the heading colour so it
-   follows the theme. The sign-in screens' form sits on it. */
-@layer components {
-  .graph-paper {
-    --graph-minor: color-mix(in srgb, var(--heading) 4.5%, transparent);
-    --graph-major: color-mix(in srgb, var(--heading) 6%, transparent);
-    background-image:
-      linear-gradient(var(--graph-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--graph-major) 1px, transparent 1px),
-      linear-gradient(var(--graph-minor) 1px, transparent 1px),
-      linear-gradient(90deg, var(--graph-minor) 1px, transparent 1px);
-    background-size:
-      48px 48px,
-      48px 48px,
-      12px 12px,
-      12px 12px;
-    background-position: center top;
-  }
-}
-
 /*
  * The sign-in screens take hoyosbaker.com's palette, not the portal's (owner,
  * 2026-12-17: "el modo oscuro no es del mismo color que el de la página web").
