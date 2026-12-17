@@ -10,12 +10,13 @@ export function ThemeToggle({
   variant = 'group',
 }: {
   compact?: boolean;
-  variant?: 'group' | 'icon';
+  /** `round`: the marketing site's own switch, a round line button (the sign-in screens). */
+  variant?: 'group' | 'icon' | 'round';
 }) {
   const t = useTranslations('Theme');
   const { theme, setTheme } = useTheme();
 
-  if (variant === 'icon') {
+  if (variant === 'icon' || variant === 'round') {
     const isDark = theme === 'dark';
     const label = isDark ? t('toLight') : t('toDark');
     return (
@@ -24,7 +25,11 @@ export function ThemeToggle({
         aria-label={label}
         title={label}
         onClick={() => setTheme(isDark ? 'light' : 'dark')}
-        className="text-muted-foreground hover:bg-secondary hover:text-ink focus-visible:ring-brand/40 inline-flex size-10 items-center justify-center rounded-xl transition outline-none focus-visible:ring-3"
+        className={
+          variant === 'round'
+            ? 'border-rule text-ink hover:bg-blue-pale focus-visible:ring-brand/40 inline-flex size-9 items-center justify-center rounded-full border transition outline-none focus-visible:ring-3'
+            : 'text-muted-foreground hover:bg-secondary hover:text-ink focus-visible:ring-brand/40 inline-flex size-10 items-center justify-center rounded-xl transition outline-none focus-visible:ring-3'
+        }
       >
         {isDark ? (
           <Sun className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />

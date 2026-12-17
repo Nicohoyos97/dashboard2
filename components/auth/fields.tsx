@@ -1,24 +1,24 @@
 'use client';
 
-// Shared auth form primitives (design: login-v2). Label-above pill inputs, a
-// password field with show/hide, the signup strength meter, and inline icons.
-// Used by AuthForm, ResetPasswordForm, and ForgotPasswordForm so styling stays
-// in sync. Input ids are preserved (#email, #password, …) — the e2e relies on them.
-import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
+// Shared auth form primitives, in hoyosbaker.com's rules since 2026-12-17: the
+// label above in the site's small capitals, the field with 12px corners and a
+// hairline, a password field with show/hide, and the strength meter. No icons
+// inside the fields, as on the site's forms. Used by every auth form so styling
+// stays in sync. Input ids are preserved (#email, #password, …) — the e2e relies on them.
+import { Eye, EyeOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { UseFormRegisterReturn } from 'react-hook-form';
 
 import { type AuthIssue, passwordStrength } from '@/lib/auth/rules';
 
+import { eyebrowClass, fieldClass } from './styles';
+
 /** A react-hook-form `validate` result for a rule of lib/auth/rules: the reader's own words, or true when it passes. */
 export function useIssueMessage(): (issue: AuthIssue | null) => string | true {
   const t = useTranslations('Auth');
   return (issue) => (issue ? t(issue) : true);
 }
-
-export const fieldClass =
-  'h-11 w-full rounded-md border border-line bg-card px-4 text-ui text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 hover:border-muted-ink/60 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:opacity-60 lg:h-12';
 
 export function Field({
   id,
@@ -36,7 +36,7 @@ export function Field({
   return (
     <div className="mb-2.5 lg:mb-4">
       <div className="mb-1 flex items-center justify-between gap-3 lg:mb-1.5">
-        <label htmlFor={id} className="text-ink text-ui font-semibold">
+        <label htmlFor={id} className={eyebrowClass}>
           {label}
         </label>
         {action}
@@ -71,16 +71,12 @@ export function PasswordField({
   return (
     <Field id={id} label={label} action={action} error={error}>
       <div className="relative">
-        <LockKeyhole
-          className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2"
-          aria-hidden="true"
-        />
         <input
           id={id}
           type={show ? 'text' : 'password'}
           placeholder="••••••••"
           autoComplete={autoComplete}
-          className={`${fieldClass} pr-14 pl-11`}
+          className={`${fieldClass} pr-14`}
           {...registration}
         />
         <button
@@ -88,7 +84,7 @@ export function PasswordField({
           onClick={() => setShow((v) => !v)}
           aria-label={show ? t('hidePassword') : t('showPassword')}
           aria-pressed={show}
-          className="text-muted-foreground hover:bg-paper hover:text-foreground absolute top-1/2 right-4 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full transition"
+          className="text-muted-foreground hover:bg-blue-pale hover:text-ink focus-visible:ring-brand/35 absolute top-1/2 right-2.5 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full transition outline-none focus-visible:ring-3"
         >
           {show ? (
             <EyeOff className="size-[18px]" aria-hidden="true" />
@@ -137,7 +133,7 @@ export function ErrorBanner({ message }: { message: string }) {
   return (
     <div
       role="alert"
-      className="text-ui text-danger mb-4 rounded-[12px] border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3"
+      className="text-ui text-danger border-danger/30 bg-danger/5 rounded-chip mb-4 border px-4 py-3"
     >
       {message}
     </div>

@@ -6,6 +6,8 @@ import { useTransition } from 'react';
 import { GoogleIcon } from '@/components/icons/GoogleIcon';
 import { signInWithGoogle } from '@/lib/auth/actions';
 
+import { lineButtonClass } from './styles';
+
 // Google is intentionally the only social provider supported by the product.
 const PROVIDERS = [
   {
@@ -43,7 +45,7 @@ export function SocialRow({
               }
             })
           }
-          className="border-line bg-card text-foreground hover:bg-secondary focus-visible:ring-brand/35 text-ui inline-flex h-11 items-center justify-center gap-3 rounded-md border px-3 font-semibold shadow-sm transition outline-none focus-visible:ring-4 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-12"
+          className={`${lineButtonClass} w-full`}
         >
           <Icon className="size-5 shrink-0" />
           <span>{isPending ? t('connecting') : t(labelKey)}</span>

@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { getStartedUrl } from '@/lib/auth/get-started';
 
 import { AuthForm } from './AuthForm';
-import { AuthFooter, AuthSplit, AuthTitle } from './AuthSplit';
+import { AuthSplit, AuthTitle } from './AuthSplit';
 import { SocialRow } from './SocialRow';
 
 // Sign-in, and only sign-in. Accounts are not self-serve — see
@@ -30,7 +30,7 @@ export function AuthExperience({
       {error && (
         <div
           role="alert"
-          className="text-ui text-danger mt-4 flex items-start justify-between gap-3 rounded-[12px] border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3 lg:mt-6"
+          className="text-ui text-danger border-danger/30 bg-danger/5 rounded-chip mt-4 flex items-start justify-between gap-3 border px-4 py-3 lg:mt-6"
         >
           <span>{error}</span>
           <button
@@ -48,7 +48,7 @@ export function AuthExperience({
         <SocialRow redirectTo={redirectTo} onError={setError} />
       </div>
 
-      <div className="text-muted-foreground before:bg-line after:bg-line text-caption my-3 flex items-center gap-4 font-medium tracking-[0.12em] uppercase before:h-px before:flex-1 after:h-px after:flex-1 lg:my-6">
+      <div className="text-muted-foreground before:bg-rule after:bg-rule text-caption my-3 flex items-center gap-4 font-semibold tracking-[0.14em] uppercase before:h-px before:flex-1 after:h-px after:flex-1 lg:my-6">
         {t('orWithEmail')}
       </div>
 
@@ -65,8 +65,6 @@ export function AuthExperience({
           {t('getStarted')}
         </a>
       </p>
-
-      <AuthFooter />
     </AuthSplit>
   );
 }

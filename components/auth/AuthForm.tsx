@@ -1,6 +1,5 @@
 'use client';
 
-import { Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 import { useForm } from 'react-hook-form';
@@ -10,7 +9,8 @@ import { signInWithPassword } from '@/lib/auth/actions';
 import { emailIssue } from '@/lib/auth/rules';
 import type { SignInValues } from '@/lib/auth/schemas';
 
-import { Field, PasswordField, Spinner, fieldClass, useIssueMessage } from './fields';
+import { Field, PasswordField, Spinner, useIssueMessage } from './fields';
+import { fieldClass, primaryButtonClass } from './styles';
 
 export function AuthForm({
   redirectTo,
@@ -47,20 +47,14 @@ export function AuthForm({
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col">
       <Field id="email" label={t('emailLabel')} error={errors.email?.message}>
-        <div className="relative">
-          <Mail
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <input
-            id="email"
-            type="email"
-            placeholder={t('emailPlaceholder')}
-            autoComplete="email"
-            className={`${fieldClass} pl-11`}
-            {...register('email', { validate: (value) => issueMessage(emailIssue(value)) })}
-          />
-        </div>
+        <input
+          id="email"
+          type="email"
+          placeholder={t('emailPlaceholder')}
+          autoComplete="email"
+          className={fieldClass}
+          {...register('email', { validate: (value) => issueMessage(emailIssue(value)) })}
+        />
       </Field>
 
       <PasswordField
@@ -77,7 +71,7 @@ export function AuthForm({
         <label className="text-muted-foreground flex min-h-9 cursor-pointer items-center gap-2.5 font-medium lg:min-h-11">
           <input
             type="checkbox"
-            className="border-input text-link focus-visible:ring-brand/35 bg-card accent-brand size-4 rounded border outline-none focus-visible:ring-3"
+            className="border-rule focus-visible:ring-brand/35 bg-card accent-brand size-4 rounded border outline-none focus-visible:ring-3"
             {...register('remember')}
           />
           <span>{t('keepSignedIn')}</span>
@@ -90,11 +84,7 @@ export function AuthForm({
         </Link>
       </div>
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="bg-blue hover:bg-blue-hover focus-visible:ring-brand/35 text-body mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md px-6 font-semibold text-white shadow-sm transition outline-none focus-visible:ring-4 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-12"
-      >
+      <button type="submit" disabled={isPending} className={`${primaryButtonClass} mt-1`}>
         {isPending ? (
           <>
             <Spinner />

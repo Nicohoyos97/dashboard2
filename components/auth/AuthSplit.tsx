@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 
@@ -7,112 +6,118 @@ import { FIRM } from '@/lib/reports/brand';
 
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { TestimonialPanel } from './TestimonialPanel';
+import { plex } from './fonts';
+import { eyebrowClass, lineButtonSmClass } from './styles';
 
-// Shared authentication shell (owner's requests, 2026-12-15). On larger screens:
-// a 40% photo with the reviews hugging the left edge — the way back to the website
-// on its left, the Hoyos Baker logo in its right corner — and a 60% form column
-// that blends into the page background. On a phone there is no photo and no logo:
-// a header with the way back on the left and the light/dark switch on the right,
-// then the form, and the whole screen fits without scrolling.
+// Shared authentication shell, dressed in hoyosbaker.com's rules (owner,
+// 2026-12-17). The site's framed column: a white page, a hairline down each side
+// of a column at most 1360px wide (gutters of clamp(24px, 8vw, 140px), 12px on a
+// phone), a header with the HOYOS BAKER logo, and cells split by hairlines. On
+// larger screens the photo and a review fill the left cell (40%, flush with the
+// rules); the form sits on graph paper in the right one. On a phone there is no
+// photo, and the whole screen still fits without scrolling.
 export function AuthSplit({ children }: { children: React.ReactNode }) {
   const t = useTranslations('Auth');
   return (
-    <div className="bg-paper min-h-svh overflow-x-hidden lg:py-2 lg:pl-2">
-      <main className="flex min-h-svh w-full flex-col lg:grid lg:min-h-[calc(100svh-16px)] lg:grid-cols-[40fr_60fr] lg:gap-2">
-        <div className="relative hidden overflow-hidden rounded-[28px] lg:block">
-          {/* `1px` below the breakpoint: display:none does not stop a browser from
-              fetching an <img>, and `priority` preloads it, so a phone would download
-              the photo it never sees. This makes the smallest srcset candidate the
-              one it picks. */}
-          <Image
-            src="/auth/business-owner.jpg"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 40vw, 1px"
-            className="object-cover object-[44%_center]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/12 to-black/25"
-          />
-
-          <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-6">
-            {/* The pill carries its own dark fill, so the white label reads over any
-                part of the photo: black at 55% over pure white is still 4.7:1. */}
-            <a
-              href={FIRM.siteUrl}
-              className="text-ui inline-flex min-h-10 items-center gap-1.5 rounded-full bg-black/55 px-3.5 font-semibold text-white backdrop-blur-md transition-colors outline-none hover:bg-black/70 focus-visible:ring-3 focus-visible:ring-white/70"
-            >
-              <ArrowLeft className="size-[18px]" aria-hidden="true" />
-              {t('backToWebsite')}
-            </a>
+    <div className={`${plex.variable} auth-site bg-card text-ink min-h-svh overflow-x-hidden`}>
+      <div className="border-rule mx-auto flex min-h-svh w-[min(calc(100%-24px),1360px)] flex-col border-x min-[881px]:w-[min(calc(100%-2*clamp(24px,8vw,140px)),1360px)]">
+        <header className="border-rule flex items-center justify-between gap-3 border-b px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:px-6 lg:py-3.5">
+          {/* Out of the app and back to the marketing site, so both are plain <a>s:
+              no locale prefix, no client router. The URL is the firm's, recorded
+              once in `FIRM`. */}
+          <a
+            href={FIRM.siteUrl}
+            className="focus-visible:ring-brand/35 rounded-sm outline-none focus-visible:ring-3"
+          >
+            {/* The site's logo: HOYOS in ink over BAKER in blue. On the dark theme it is
+                inverted and turned half the colour wheel, as the site does, so the ink
+                goes light and BAKER stays blue. */}
             <Image
-              src="/brand/logo-wordmark.png"
+              src="/brand/hoyos-baker-block.png"
               alt="Hoyos Baker"
-              width={64}
-              height={64}
-              sizes="(min-width: 1024px) 56px, 1px"
-              className="size-14 rounded-full shadow-lg ring-2 ring-white/70"
+              width={242}
+              height={120}
+              priority
+              className="h-8 w-auto lg:h-10 dark:hue-rotate-180 dark:invert"
             />
-          </div>
-
-          <TestimonialPanel />
-        </div>
-
-        <section className="flex flex-1 flex-col px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-10 lg:min-h-0 lg:px-12 lg:py-8 xl:px-16">
-          <header className="flex items-center justify-between gap-3 lg:hidden">
-            {/* Out of the app and back to the marketing site, so it is a plain <a>
-                (here and on the photo): no locale prefix, no client router. The URL
-                is the firm's, recorded once in `FIRM` — a second copy here is how the
-                two would drift. */}
-            <a
-              href={FIRM.siteUrl}
-              className="text-muted-foreground hover:text-link focus-visible:ring-brand/35 text-ui -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold transition-colors outline-none focus-visible:ring-3"
-            >
-              <ArrowLeft className="size-[18px]" aria-hidden="true" />
+          </a>
+          <div className="flex items-center gap-2">
+            <ThemeToggle variant="round" />
+            <a href={FIRM.siteUrl} className={lineButtonSmClass}>
               {t('backToWebsite')}
             </a>
-            <ThemeToggle compact />
-          </header>
-
-          <div className="flex flex-1 items-center py-6 lg:py-0">
-            <div className="mx-auto w-full max-w-[420px]">{children}</div>
           </div>
-        </section>
-      </main>
+        </header>
+
+        <main className="flex flex-1 flex-col lg:grid lg:grid-cols-[40fr_60fr]">
+          <aside className="border-rule hidden flex-col border-r lg:flex">
+            <div className="relative min-h-[240px] flex-1">
+              {/* `1px` below the breakpoint: display:none does not stop a browser from
+                  fetching an <img>, and `priority` preloads it, so a phone would
+                  download the photo it never sees. This makes the smallest srcset
+                  candidate the one it picks. */}
+              <Image
+                src="/auth/business-owner.jpg"
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 1px"
+                className="object-cover object-[44%_center]"
+              />
+            </div>
+            <TestimonialPanel />
+          </aside>
+
+          <section className="graph-paper flex flex-1 items-center px-5 py-5 sm:px-10 lg:px-12 lg:py-10">
+            <div className="mx-auto w-full max-w-[420px]">{children}</div>
+          </section>
+        </main>
+
+        <AuthFooter />
+      </div>
     </div>
   );
 }
 
-// The heading every auth screen opens with, left-aligned. On larger screens the
-// light/dark switch sits at the far right of its line; on a phone it is in the
-// header instead, so the title has the whole width.
-export function AuthTitle({ title, lede }: { title: React.ReactNode; lede: string }) {
+// The heading every auth screen opens with: the site's eyebrow, then the title in
+// IBM Plex Sans 700 with one accent word in blue — the site's headline rule, the
+// accent carried by colour alone — and the lede in the body grey.
+export function AuthTitle({ title, lede }: { title: string; lede: string }) {
+  const t = useTranslations('Auth');
   return (
     <>
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-ink text-display lg:text-hero min-w-0 leading-tight font-bold tracking-[-0.025em]">
-          {title}
-        </h1>
-        <div className="hidden shrink-0 lg:block">
-          <ThemeToggle compact />
-        </div>
-      </div>
-      <p className="text-muted-foreground text-ui lg:text-body mt-1 leading-relaxed lg:mt-2">
+      <p className={eyebrowClass}>{t('eyebrow')}</p>
+      <h1 className="font-display text-ink text-display mt-2 leading-[1.05] font-bold tracking-[-0.025em] text-balance lg:mt-3 lg:text-[40px]">
+        <Accented text={title} />
+      </h1>
+      <p className="text-muted-foreground text-ui lg:text-body mt-1.5 leading-relaxed lg:mt-3">
         {lede}
       </p>
     </>
   );
 }
 
-// The legal links under every auth screen. Out of the app and onto the marketing
+/** The title's last word in blue; punctuation after it ("contraseña?") stays in ink. */
+function Accented({ text }: { text: string }) {
+  const match = /^(.*\s)?(\S+?)([?!.…]*)$/u.exec(text);
+  if (!match) return text;
+  const [, head = '', word, tail] = match;
+  return (
+    <>
+      {head}
+      <span className="text-link">{word}</span>
+      {tail}
+    </>
+  );
+}
+
+// The legal links along the frame's foot. Out of the app and onto the marketing
 // site, where the policies live, so they are plain <a>s: no client router.
 export function AuthFooter() {
   const t = useTranslations('Auth');
   const locale = useLocale();
   return (
-    <footer className="border-line text-muted-foreground text-caption mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t pt-3 font-medium lg:mt-10 lg:pt-8">
+    <footer className="border-rule text-muted-foreground text-caption flex flex-wrap items-center justify-center gap-x-6 gap-y-1 border-t px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] font-medium lg:py-3.5">
       <a href={legalUrl('privacy', locale)} className="hover:text-link transition-colors">
         {t('footerPrivacy')}
       </a>

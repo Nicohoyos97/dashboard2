@@ -68,6 +68,19 @@
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
+  /* The marketing site's shapes and rules, worn by the sign-in screens only
+     (owner, 2026-12-17: "adapta colores, fonts, formas y reglas de la página
+     web al login"). hoyosbaker.com's buttons are 44px with 7px corners and its
+     fields 12px corners (styles/buttons.css, contact.css); its frames and cells
+     are split by a hairline of the ink at 14%. Headlines there are IBM Plex Sans
+     700 (h1/h2 are a serif on the site, which the owner kept out of the app).
+     `--font-plex` exists only inside the auth shell (components/auth/fonts.ts),
+     so `font-display` anywhere else falls back to Inter. */
+  --radius-btn: 7px;
+  --radius-chip: 12px;
+  --color-rule: var(--rule);
+  --font-display: var(--font-plex), var(--font-inter), system-ui, sans-serif;
+
   /* Type scale (DESIGN.md → Typography). Ten steps, named by role, size only:
      each utility leaves line-height to the element, as the arbitrary sizes it
      replaces did. 13.5px and 14.5px folded into 14 and 15 — three sizes inside
@@ -147,6 +160,9 @@
   --border: #e6ecf4;
   --input: #e6ecf4;
   --ring: #2d6cff;
+  /* The site's hairline: the heading colour at 14%. Declared once, on the root,
+     where `.dark` also lands, so it follows the theme without a second value. */
+  --rule: color-mix(in srgb, var(--heading) 14%, transparent);
 }
 
 /* Dark theme keeps the blue's hue and moves only its lightness: the action
@@ -212,6 +228,63 @@
     -webkit-font-smoothing: antialiased;
     min-width: 320px;
   }
+}
+
+/* Graph paper, the ground of hoyosbaker.com (styles/framed.css): a faint line
+   every 12px and a firmer one every 48, drawn in the heading colour so it
+   follows the theme. The sign-in screens' form sits on it. */
+@layer components {
+  .graph-paper {
+    --graph-minor: color-mix(in srgb, var(--heading) 4.5%, transparent);
+    --graph-major: color-mix(in srgb, var(--heading) 6%, transparent);
+    background-image:
+      linear-gradient(var(--graph-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--graph-major) 1px, transparent 1px),
+      linear-gradient(var(--graph-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--graph-minor) 1px, transparent 1px);
+    background-size:
+      48px 48px,
+      48px 48px,
+      12px 12px,
+      12px 12px;
+    background-position: center top;
+  }
+}
+
+/*
+ * The sign-in screens take hoyosbaker.com's palette, not the portal's (owner,
+ * 2026-12-17: "el modo oscuro no es del mismo color que el de la página web").
+ * The values are the site's own (src/styles/tokens.css and theme.css): its ink
+ * and body grey on white, and in the dark theme its night, a near-black tinted
+ * toward the navy, where the portal's dark is a navy. The portal's tokens are
+ * re-pointed inside the auth shell only, so every utility the shell uses
+ * (bg-card, text-ink, text-muted-foreground, border-rule, bg-blue-pale) follows.
+ * `--rule` is declared again because the root's was computed from the root's
+ * heading colour. The blue fill and the link blue are already the site's.
+ */
+.auth-site {
+  --card: #ffffff;
+  --page: #ffffff;
+  --heading: #0c1530;
+  --foreground: #0c1530;
+  --muted-foreground: rgb(12 21 48 / 0.65);
+  --rule: color-mix(in srgb, var(--heading) 14%, transparent);
+}
+/* What shows past the page when Safari bounces: the same white, or night. */
+html:has(.auth-site) body {
+  background-color: #ffffff;
+}
+html.dark:has(.auth-site) body {
+  background-color: #090b10;
+}
+.dark .auth-site {
+  --card: #090b10;
+  --page: #090b10;
+  --heading: #eef1f6;
+  --foreground: #eef1f6;
+  --muted-foreground: rgb(238 241 246 / 0.66);
+  --brand-primary-soft: color-mix(in srgb, #2d6cff 16%, #090b10);
+  --rule: color-mix(in srgb, var(--heading) 14%, transparent);
 }
 
 /* Nick's orb (DESIGN.md → Nick): the owner's gradient blob breathes at rest and

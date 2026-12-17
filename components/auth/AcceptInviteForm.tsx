@@ -9,6 +9,7 @@ import { passwordIssue } from '@/lib/auth/rules';
 import { browserClient } from '@/lib/supabase/browser-client';
 
 import { ErrorBanner, PasswordField, Spinner, StrengthMeter, useIssueMessage } from './fields';
+import { primaryButtonClass } from './styles';
 
 type Values = { password: string };
 type State = 'loading' | 'ready' | 'invalid';
@@ -74,7 +75,7 @@ export function AcceptInviteForm() {
 
   if (state === 'invalid') {
     return (
-      <div className="border-line bg-secondary rounded-[12px] border px-4 py-3 text-ui">
+      <div className="border-rule bg-card rounded-chip border px-4 py-3 text-ui">
         <p className="text-ink font-semibold">{t('inviteInvalidTitle')}</p>
         <p className="text-muted-foreground mt-1">{t('inviteInvalidBody')}</p>
         <Link href="/signin" className="text-link mt-3 inline-block font-semibold">
@@ -98,7 +99,7 @@ export function AcceptInviteForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="bg-blue hover:bg-blue-hover mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-body font-semibold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+        className={`${primaryButtonClass} mt-2`}
       >
         {isPending ? <Spinner /> : t('inviteCta')}
       </button>

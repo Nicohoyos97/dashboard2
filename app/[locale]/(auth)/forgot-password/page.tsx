@@ -23,7 +23,7 @@ export default async function ForgotPasswordPage({
       footer={
         <>
           {t('rememberedIt')}{' '}
-          <Link href="/signin" className="text-foreground hover:text-link font-semibold">
+          <Link href="/signin" className="text-link font-semibold underline-offset-4 hover:underline">
             {t('signIn')}
           </Link>
         </>

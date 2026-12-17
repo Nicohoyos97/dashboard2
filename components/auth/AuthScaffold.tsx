@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 
-import { AuthFooter, AuthSplit, AuthTitle } from './AuthSplit';
+import { AuthSplit, AuthTitle } from './AuthSplit';
 
 export function AuthScaffold({
   title,
@@ -12,7 +12,7 @@ export function AuthScaffold({
   children,
   footer,
 }: {
-  title: React.ReactNode;
+  title: string;
   lede: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
@@ -33,8 +33,6 @@ export function AuthScaffold({
       <div className="mt-5 lg:mt-6">{children}</div>
 
       {footer && <p className="text-muted-foreground text-ui mt-5">{footer}</p>}
-
-      <AuthFooter />
     </AuthSplit>
   );
 }

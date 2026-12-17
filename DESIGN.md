@@ -77,7 +77,7 @@ Success `#10B981`, warning `#F59E0B`, danger `#EF4444`, info `#3B82F6`. Charts: 
 
 ## 3. Typography
 
-Inter everywhere. Product scale, tight ratio.
+Inter everywhere, with one exception: the sign-in screens (below). Product scale, tight ratio.
 
 ### Hierarchy
 
@@ -94,7 +94,7 @@ Ten steps, named by role and defined in `app/globals.css` `@theme` as `--text-*`
 | `text-heading` | 18px | section headings, empty states, strip figures |
 | `text-stat` | 22px | figures on a phone, secondary figures |
 | `text-display` | 28px | page titles, headline figures from `sm` up |
-| `text-hero` | 32px | Nick's greeting, the sign-in headline from `lg` up (`text-display` on a phone) |
+| `text-hero` | 32px | Nick's greeting |
 
 - Page title: `text-display` / 700 / tracking -0.02em, with a `text-body` muted lede under it.
 - Card title: `text-title` / 600.
@@ -150,6 +150,15 @@ A tax page leads with a **summary panel** (`SummaryPanel`): the amount still owe
 ### Disclosure
 
 Long lists show what a glance holds and fold the rest: Insights show four and a "Show N more"; Help is an accordion with the first answer open. Native `<details>`, so it works without JavaScript and with the keyboard.
+
+### Sign-in screens (hoyosbaker.com's rules, 2026-12-17)
+
+Sign-in, invitation, forgot and reset password wear the marketing site's look rather than the portal's, at the owner's request ("adapta colores, fonts, formas y reglas de la página web al login", no serif). It is all in `components/auth/` (`AuthSplit`, `styles.ts`, `fonts.ts`) plus three tokens in `globals.css`:
+- **Palette.** The site's own, not the portal's: `.auth-site` in `globals.css` re-points the portal's tokens inside the shell to the site's ink (`#0c1530`) and body grey (ink at 65%) on white, and in the dark theme to its night (`#090b10`, ink `#eef1f6`, grey at 66%, the hover tint the blue at 16% over night) where the rest of the portal is navy. Line buttons and fields are filled with that page tone, never transparent, so the graph paper does not run through them.
+- **Frame.** A white page (night in dark) and the site's framed column: at most 1360px, gutters of `clamp(24px, 8vw, 140px)` (12px up to 880px), a hairline down each side. The hairline is `border-rule`, the heading colour at 14%, so it follows the theme. A header carries the site's HOYOS BAKER logo (`public/brand/hoyos-baker-block.png`, copied from the site; inverted and turned 180° in dark, as the site does, so BAKER stays blue), the round theme switch and *Back to website* as a small line button. The legal links sit along the frame's foot.
+- **Cells.** From `lg` the photo fills the left 40%, flush with the rules, with the review under it in a cell the way the site writes reviews: blue quotation marks, the words without their own quotes, a hairline, who said it. No stars and no glass. The form sits on `graph-paper` (12px and 48px lines at 4.5% and 6% of the heading colour). A phone has no photo and still fits Safari's smallest viewport on a 390px iPhone without scrolling (360×640 too).
+- **Type.** The site's eyebrow (*Client portal*, 12px capitals spaced 0.14em in the body grey), then the title in **IBM Plex Sans 700** (`font-display`, 28px on a phone, 40px from `lg`), whose last word takes `text-link`: the site's one accent word, carried by colour alone. Plex is loaded only inside the auth shell, so the rest of the portal never downloads it and `font-display` elsewhere falls back to Inter. Field labels use the eyebrow's capitals.
+- **Shapes.** Buttons are the site's: 44px, `rounded-btn` (7px), 14px semibold, a flat fill with no shadow and no press-scale, hover changes the fill only. Blue (`bg-blue`) for the action, a 1px `border-rule` line for Google. Fields are `rounded-chip` (12px) with a hairline border, no shadow and no icon inside; focus is the identity blue with a soft ring.
 
 ### Inputs / Fields
 

@@ -1,5 +1,6 @@
 {
   "Auth": {
+    "eyebrow": "Client portal",
     "backToWebsite": "Back to website",
     "backToSignIn": "Back to sign in",
     "signinTitle": "Welcome back",

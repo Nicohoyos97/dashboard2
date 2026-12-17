@@ -9,7 +9,8 @@ import { requestPasswordReset } from '@/lib/auth/actions';
 import { emailIssue } from '@/lib/auth/rules';
 import type { ForgotPasswordValues } from '@/lib/auth/schemas';
 
-import { ErrorBanner, Field, Spinner, fieldClass, useIssueMessage } from './fields';
+import { ErrorBanner, Field, Spinner, useIssueMessage } from './fields';
+import { fieldClass, primaryButtonClass } from './styles';
 
 export function ForgotPasswordForm() {
   const t = useTranslations('Auth');
@@ -37,14 +38,14 @@ export function ForgotPasswordForm() {
 
   if (sent) {
     return (
-      <div className="border-line bg-paper rounded-[16px] border p-6 text-center">
-        <h2 className="text-ink text-lg font-bold">{t('checkEmailTitle')}</h2>
+      <div className="border-rule bg-card rounded-chip border p-6 text-center">
+        <h2 className="font-display text-ink text-heading font-bold">{t('checkEmailTitle')}</h2>
         <p className="text-muted-foreground mt-2 text-body leading-relaxed">
           {t('forgotSentBody')}
         </p>
         <Link
           href="/signin"
-          className="text-foreground hover:text-link mt-4 inline-block text-ui font-semibold"
+          className="text-link mt-4 inline-block text-ui font-semibold underline-offset-4 hover:underline"
         >
           {t('backToSignIn')}
         </Link>
@@ -70,7 +71,7 @@ export function ForgotPasswordForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="bg-blue hover:bg-blue-hover mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-body font-semibold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+        className={`${primaryButtonClass} mt-2`}
       >
         {isPending ? (
           <>

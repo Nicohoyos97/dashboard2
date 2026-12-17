@@ -9,6 +9,7 @@ import { passwordIssue } from '@/lib/auth/rules';
 import type { ResetPasswordValues } from '@/lib/auth/schemas';
 
 import { ErrorBanner, PasswordField, Spinner, StrengthMeter, useIssueMessage } from './fields';
+import { primaryButtonClass } from './styles';
 
 export function ResetPasswordForm() {
   const t = useTranslations('Auth');
@@ -59,7 +60,7 @@ export function ResetPasswordForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="bg-blue hover:bg-blue-hover mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-body font-semibold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+        className={`${primaryButtonClass} mt-2`}
       >
         {isPending ? (
           <>
