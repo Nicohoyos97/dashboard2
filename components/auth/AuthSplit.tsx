@@ -30,16 +30,30 @@ export function AuthSplit({ children }: { children: React.ReactNode }) {
             href={FIRM.siteUrl}
             className="focus-visible:ring-brand/35 rounded-sm outline-none focus-visible:ring-3"
           >
-            {/* The site's logo: HOYOS in ink over BAKER in blue. On the dark theme it is
-                inverted and turned half the colour wheel, as the site does, so the ink
-                goes light and BAKER stays blue. */}
+            {/* The site's logo since 2026-12-17: the yellow staircase and the blue dot
+                beside HOYOS over BAKER (hoyosbaker.com's hoyos-baker-steps.png, 397×122).
+                The invert-and-turn the old block logo took in dark would turn the yellow
+                brown, so, like the site, it has its own dark file (HOYOS light, BAKER in
+                the dark link blue, the yellow kept) and CSS shows one: the theme class is
+                on <html> before paint, so there is no flash, and the hidden one is out of
+                the accessibility tree. 30px on a phone and 40px from lg, the site's
+                header sizes (~130px wide at 40); only the light one preloads. */}
             <Image
-              src="/brand/hoyos-baker-block.png"
+              src="/brand/hoyos-baker-steps.png"
               alt="Hoyos Baker"
-              width={242}
-              height={120}
+              width={397}
+              height={122}
+              sizes="130px"
               priority
-              className="h-8 w-auto lg:h-10 dark:hue-rotate-180 dark:invert"
+              className="block h-7.5 w-auto lg:h-10 dark:hidden"
+            />
+            <Image
+              src="/brand/hoyos-baker-steps-dark.png"
+              alt="Hoyos Baker"
+              width={397}
+              height={122}
+              sizes="130px"
+              className="hidden h-7.5 w-auto lg:h-10 dark:block"
             />
           </a>
           <div className="flex items-center gap-2">
