@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import { compactMoney, moneyAxisWidth } from '@/components/charts/format';
+import { compactMoney, moneyAxisWidth, tickLabelWidth } from '@/components/charts/format';
 
 // The axis was a fixed width={64}, tuned for "$60K", and Spanish spelled the
 // same amount "60 mil US$" — clipped against the chart edge, so "15 mil US$"
@@ -39,5 +39,14 @@ describe('moneyAxisWidth', () => {
 
   it('never eats the plot: a huge number is capped', () => {
     expect(moneyAxisWidth([9_999_999_999_00], 'USD')).toBeLessThanOrEqual(120);
+  });
+});
+
+describe('tickLabelWidth', () => {
+  it('is the widest label and the gap to the plot, whatever the magnitude', () => {
+    expect(tickLabelWidth([0, 15_000_00, 60_000_00], 'USD')).toBe('$60K'.length * 8 + 8);
+    expect(tickLabelWidth([0, 22_500_00], 'USD')).toBe(5 * 8 + 4 + 8);
+    expect(tickLabelWidth([-15_000_00, 0], 'USD')).toBeGreaterThan(tickLabelWidth([0, 15_000_00], 'USD'));
+    expect(tickLabelWidth([], 'USD')).toBe(8);
   });
 });

@@ -9,6 +9,8 @@ export const SERIES = {
   // two shades of one under colour-vision deficiency.
   income: 'var(--chart-teal)',
   expense: 'var(--chart-amber)',
+  // What the goods sold cost, stacked on operating expenses.
+  cogs: 'var(--chart-purple)',
   primary: 'var(--chart-blue)',
   secondary: 'var(--chart-teal)',
 } as const;

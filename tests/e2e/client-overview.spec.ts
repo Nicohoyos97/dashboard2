@@ -49,7 +49,7 @@ test.describe('Client portal: Overview, reports and reminders', () => {
     // The trend chart carries no headline figure of its own: revenue less
     // operating expenses is printed on no statement, and beside Net Income it
     // read as a second profit (removed at the owner's request, 2026-10-19).
-    await expect(page.getByRole('heading', { name: /revenue vs operating expenses/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /revenue vs (costs and|operating) expenses/i })).toBeVisible();
     await expect(page.getByText(/income minus operating expenses/i)).toHaveCount(0);
     await expect(page.getByText('Equipment loan payment')).toBeVisible();
     await expect(page.getByText('Schedule the payment.')).toBeVisible();

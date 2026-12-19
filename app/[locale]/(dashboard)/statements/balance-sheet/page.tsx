@@ -96,11 +96,6 @@ export default async function BalanceSheetPage({ searchParams }: { searchParams:
 
   const asOf = `${t('asOf')} ${formatIsoDate(report.periodEnd, locale)}`;
   const comparative = report.comparativeEnd ? `${t('comparative')} ${formatIsoDate(report.comparativeEnd, locale)}` : null;
-  // Where the figures came from, once, under them: the comparison, the source
-  // and the promise that nothing on the page is an estimate.
-  const provenance = [comparative, t('sourceLabel', { source: report.source === 'firm_entry' ? t('sourceEntry') : t('sourceDocument') })]
-    .filter(Boolean)
-    .join(' · ');
 
   await logAccess({ action: 'report.view', resourceType: 'financial_report', resourceId: report.id, businessEntityId: entity.id }, { afterResponse: true });
 
@@ -139,9 +134,7 @@ export default async function BalanceSheetPage({ searchParams }: { searchParams:
         />
       </div>
 
-      <p className="text-muted-foreground mt-3 text-small">
-        {provenance}. {t('nothingEstimated')}
-      </p>
+      {comparative && <p className="text-muted-foreground mt-3 text-small">{comparative}.</p>}
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
         <section className="border-line bg-card rounded-2xl border p-5 shadow-card">

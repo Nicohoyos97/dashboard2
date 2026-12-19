@@ -132,15 +132,15 @@ export function LineDrawer({
                 </div>
               </Dialog.Description>
 
-              <div className="border-line mt-6 border-t pt-4 text-small">
-                <p className="text-muted-foreground">
-                  {t('drawerSource')}:{' '}
-                  <span className="text-ink font-medium">
-                    {meta.source === 'firm_entry' ? t('sourceEntry') : t('sourceDocument')}
-                  </span>
-                </p>
+              <div className="border-line mt-6 border-t pt-4 text-small empty:hidden">
+                {meta.source === 'firm_entry' && (
+                  <p className="text-muted-foreground">
+                    {t('drawerSource')}:{' '}
+                    <span className="text-ink font-medium">{t('sourceEntry')}</span>
+                  </p>
+                )}
                 {node.pageNumber && (
-                  <p className="text-muted-foreground mt-1">
+                  <p className="text-muted-foreground">
                     {t('drawerPage', { page: node.pageNumber })}
                   </p>
                 )}

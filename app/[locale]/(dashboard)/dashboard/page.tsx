@@ -168,6 +168,10 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
     dismissedInsights,
   );
   const incomeExpense = figures.incomeExpense;
+  // A business that sells its time prints no cost of sales, and its chart does
+  // not mention one.
+  const hasCogs = incomeExpense.some((point) => point.cogsCents !== null);
+  const chartSummary = `${hasCogs ? 'incomeCostsSummary' : 'incomeExpenseSummary'}${figures.source === 'range' || figures.source === 'range_ledger' ? 'Range' : ''}`;
   const expenses = figures.expenses;
   const kpi = (key: CardKey, label: string, how: string, upIsGood: boolean) => {
     const c = figures.cards[key];
@@ -198,35 +202,40 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
       {/* Everything below the greeting is module-scoped. The Overview is the
           home of every package, so it shows what the client bought and nothing
           else — a sales-tax-only client has no Profit & Loss for these to read.
-          The four figures follow the statement's own order, top to bottom. */}
+          The four figures follow the statement's own order, top to bottom: what
+          came in, what the goods cost (the owner's choice over gross profit,
+          2026-12-19), what running the business cost, and what was left. */}
       {modules.bookkeeping && figures.notice && (
         <Notice text={figures.notice} />
       )}
+      {/* On a phone the chart comes first and the four figures under it
+          (owner, 2026-12-19): the pair's grid dissolves (`contents`) so its
+          sections and the figures order as one column. A chart that cannot be
+          drawn yet stays where it was rather than open the page. */}
       {modules.bookkeeping && (
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="mt-4 flex flex-col gap-4 sm:gap-6 md:mt-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {kpi('revenue', t('kpiGrossIncome'), t('howGrossIncome'), true)}
-        {kpi('grossProfit', t('kpiGrossProfit'), t('howGrossProfit'), true)}
+        {kpi('cogs', t('kpiCogs'), t('howCogs'), false)}
         {kpi('operatingExpenses', t('kpiTotalExpenses'), t('howTotalExpenses'), false)}
         {kpi('netIncome', t('kpiNetIncome'), t('howNetIncome'), true)}
       </div>
-      )}
-
-      {modules.bookkeeping && (
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 max-md:contents sm:gap-6 xl:grid-cols-5">
         {/* No headline figure: revenue less operating expenses is a number no
             statement prints, and beside Net Income it read as a second, larger
-            profit. The chart says what moved; the cards above say how much. */}
-        <section id="income-expense" className="border-line bg-card flex flex-col rounded-2xl border p-5 shadow-card xl:col-span-3">
+            profit. The chart says what moved; the cards say how much. */}
+        <section id="income-expense" className={`border-line bg-card flex flex-col rounded-2xl border p-5 shadow-card xl:col-span-3 ${incomeExpense.length >= 2 ? 'max-md:-order-1' : ''}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-            <h2 className="text-ink text-title font-semibold">{t('incomeExpenseTitle')}</h2>
+            <h2 className="text-ink text-title font-semibold">{t(hasCogs ? 'incomeCostsTitle' : 'incomeExpenseTitle')}</h2>
             <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small">
               <Swatch color="var(--chart-teal)" label={t('seriesIncome')} />
+              {hasCogs && <Swatch color="var(--chart-purple)" label={t('seriesCogs')} />}
               <Swatch color="var(--chart-amber)" label={t('seriesExpense')} />
             </ul>
           </div>
           <div className="mt-4 flex-1">
             {incomeExpense.length >= 2 ? (
-              <IncomeExpenseChart points={incomeExpense} currency={currency} summary={t(figures.source === 'range' || figures.source === 'range_ledger' ? 'incomeExpenseSummaryRange' : 'incomeExpenseSummary', { count: incomeExpense.length })} />
+              <IncomeExpenseChart points={incomeExpense} currency={currency} summary={t(chartSummary, { count: incomeExpense.length })} />
             ) : (
               <p className="text-muted-foreground text-ui">{t('incomeExpenseUnavailable')}</p>
             )}
@@ -237,6 +246,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
           <p className="text-muted-foreground mt-1 text-small">{t('expensesLede')}</p>
           <div className="mt-5 flex-1">{expenses.length > 0 ? <CompositionBars items={expenses} currency={currency} otherLabel={t('other')} /> : <p className="text-muted-foreground text-ui">{t('expensesEmpty')}</p>}</div>
         </section>
+      </div>
       </div>
       )}
 
@@ -278,7 +288,7 @@ function noPnl(period: { start: string; end: string; label: string }, currency: 
     currency,
     range: { start: period.start, end: period.end },
     label: period.label,
-    cards: { revenue: none, grossProfit: none, operatingExpenses: none, netIncome: none },
+    cards: { revenue: none, cogs: none, operatingExpenses: none, netIncome: none },
     source: 'document',
     incomeExpense: [],
     expenses: [],

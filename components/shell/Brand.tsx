@@ -18,7 +18,9 @@ import { Link } from '@/i18n/navigation';
 // instead (the stairs and the dot): the lockup would spend ~100 px of a 390 px
 // bar that also holds the menu, the bell, the theme toggle and the page's own
 // action, and the client already knows whose app they opened. Its dot is the
-// blue the lockup's dark variant lifts, so it comes in two variants too.
+// blue the lockup's dark variant lifts, so it comes in two variants too. It is
+// 24 px, close to the menu icon beside it (owner, 2026-12-19; it was 40 and
+// outweighed the button), in a link that keeps the button's 40 px of height.
 const LOCKUPS = [
   { src: '/brand/client-portal-lockup.png', visibility: 'dark:hidden' },
   { src: '/brand/client-portal-lockup-dark.png', visibility: 'hidden dark:block' },
@@ -44,7 +46,7 @@ export function Brand({
   // vertical room and the pair reads as one title block. The compact variant
   // shares the mobile top bar with a 40 px menu button, so it stays on one line
   // rather than growing the bar.
-  const layout = compact ? 'flex items-center gap-2.5' : 'flex flex-col items-start gap-1.5';
+  const layout = compact ? '-ml-2 flex h-10 items-center gap-2 px-1' : 'flex flex-col items-start gap-1.5';
   return (
     <Link href={href} className={layout} aria-label="Hoyos Baker">
       {compact
@@ -56,10 +58,10 @@ export function Brand({
               alt=""
               width={MARK_SIZE}
               height={MARK_SIZE}
-              // 40 px on the screen: without `sizes` next/image offers its
+              // 24 px on the screen: without `sizes` next/image offers its
               // 640 and 1080 px candidates for a thumbnail.
-              sizes="40px"
-              className={`size-10 shrink-0 ${mark.visibility}`}
+              sizes="24px"
+              className={`size-6 shrink-0 ${mark.visibility}`}
             />
           ))
         : // No `priority` on any of them: it preloaded every one on every page,

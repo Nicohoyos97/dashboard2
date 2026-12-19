@@ -92,9 +92,9 @@ test.describe('the portal shows the modules the firm sold', () => {
     // And in their place, the two this client's engagement is made of.
     await expect(main.getByRole('heading', { name: 'Net sales' })).toBeVisible();
     await expect(main.getByRole('heading', { name: 'Sales tax paid' })).toBeVisible();
-    await expect(main.getByText('Gross profit')).toHaveCount(0);
+    await expect(main.getByText('Cost of goods sold')).toHaveCount(0);
     await expect(main.getByText('Net income')).toHaveCount(0);
-    await expect(main.getByText(/revenue vs operating expenses/i)).toHaveCount(0);
+    await expect(main.getByText(/revenue vs (costs and|operating) expenses/i)).toHaveCount(0);
     await expect(main.getByText(/income tax, projected/i)).toHaveCount(0);
 
     // The link is gone; the URL has to be gone too. Asserted on what renders
@@ -125,7 +125,7 @@ test.describe('the portal shows the modules the firm sold', () => {
 
     // And the Overview keeps the statement cards this client did buy.
     await page.goto('/dashboard');
-    await expect(page.getByRole('main').getByText('Gross profit')).toBeVisible();
+    await expect(page.getByRole('main').getByRole('article').filter({ hasText: 'Cost of goods sold' })).toBeVisible();
   });
 
   test('the Balance Sheet and Income Taxes are add-ons a bookkeeping client may not have bought', async ({ page }) => {

@@ -54,7 +54,6 @@ export default async function ProfitAndLossPage({ searchParams }: { searchParams
 
   const today = todayIn(settings.timezone);
   const filters = <ReportPeriodBar {...periodBarProps({ selected: selectedRange(selection), today, presetLabel: (preset) => tOverview(`preset_${preset}`) })} />;
-  const basisOf = (basis: string | null) => t('basisLabel', { basis: (basis ?? settings.accountingBasis) === 'accrual' ? t('basisAccrual') : t('basisCash') });
 
   // ── Dates no single statement covers: added up ─────────────────────────────
   if (selection.mode === 'range') {
@@ -73,10 +72,10 @@ export default async function ProfitAndLossPage({ searchParams }: { searchParams
     const { report, metrics } = figures;
     const expenseLinks = compositionLinks(figures.current, figures.links);
     const sparks = Object.fromEntries(KEYS.map((key) => [key, rangeSpark(figures, (m) => m[key])])) as Record<PnlMetricKey, number[]>;
-    const provenance = [
-      basisOf(report.basis),
+    // These dates are on no single statement: how they came to be, and what they are compared with.
+    const note = [
+      t(view.statement.fromLedger ? 'sourceRangeLedger' : 'sourceRange'),
       report.comparativeStart && report.comparativeEnd ? t('comparedWithPrevious', { period: formatPeriod(report.comparativeStart, report.comparativeEnd, locale) }) : null,
-      t('sourceLabel', { source: view.statement.fromLedger ? t('sourceRangeLedger') : t('sourceRange') }),
     ].filter(Boolean).join(' · ');
 
     await logAccess({ action: 'report.view', resourceType: 'business_entity', resourceId: entity.id, businessEntityId: entity.id, metadata: { period: periodValue, statements: figures.pieces.length } }, { afterResponse: true });
@@ -88,7 +87,7 @@ export default async function ProfitAndLossPage({ searchParams }: { searchParams
         report={report}
         metrics={metrics}
         sparks={sparks}
-        provenance={provenance}
+        note={note}
         expenses={leafItems(findSection(figures.roots, PNL_SYNONYMS.operatingExpenses)).map((item) => {
           const href = expenseLinks.get(item.label);
           return href ? { ...item, href } : item;
@@ -166,11 +165,6 @@ export default async function ProfitAndLossPage({ searchParams }: { searchParams
     : report.comparativeStart && report.comparativeEnd
       ? `${t('comparative')} ${formatPeriod(report.comparativeStart, report.comparativeEnd, locale)}`
       : null;
-  // Where the figures came from, once, under them: the basis, the comparison,
-  // the source and the promise that nothing on the page is an estimate.
-  const provenance = [basisOf(report.basis), comparative, t('sourceLabel', { source: report.source === 'firm_entry' ? t('sourceEntry') : t('sourceDocument') })]
-    .filter(Boolean)
-    .join(' · ');
 
   await logAccess({ action: 'report.view', resourceType: 'financial_report', resourceId: report.id, businessEntityId: entity.id }, { afterResponse: true });
 
@@ -182,7 +176,7 @@ export default async function ProfitAndLossPage({ searchParams }: { searchParams
       report={report}
       metrics={metrics}
       sparks={Object.fromEntries(KEYS.map((key) => [key, sparkOf(key)])) as Record<PnlMetricKey, number[]>}
-      provenance={provenance}
+      note={comparative}
       expenses={leafItems(findSection(comparison.roots, PNL_SYNONYMS.operatingExpenses)).map((item) => {
         const href = expenseLinks.get(item.label);
         return href ? { ...item, href } : item;

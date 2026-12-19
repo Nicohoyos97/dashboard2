@@ -27,6 +27,8 @@ export function OverviewShell({
       lede={subtitle}
       filters={filters}
       actions={actions}
+      // On a phone the download menu rides the app's top bar instead.
+      actionsFromMd
       // The client's own logo when the firm set one. Decorative: the business
       // name is already the accessible text beside it. Cropped to fill the
       // frame edge to edge, like the top-bar avatar, rather than letterboxed.

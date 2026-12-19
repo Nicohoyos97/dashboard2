@@ -27,7 +27,12 @@ export type ProfitAndLossViewProps = {
   metrics: PnlMetrics;
   /** Each headline card's sparkline: the trend's points, else the two it compares, else none. */
   sparks: Record<PnlMetricKey, number[]>;
-  provenance: string;
+  /**
+   * Under the figures: what they are compared with and, for a range, that it
+   * was added up. Not the accounting basis nor that it is a published document
+   * (owner, 2026-12-19: a client does not understand it); the PDF prints the basis.
+   */
+  note: string | null;
   expenses: { label: string; cents: number; href?: string }[];
   trend: { label: string; a: number | null; b: number | null }[] | null;
   /** The trend's bars are the pieces of a range rather than published periods. */
@@ -72,9 +77,7 @@ export async function ProfitAndLossView(props: ProfitAndLossViewProps) {
           />
         </div>
 
-        <p className="text-muted-foreground mt-3 text-small">
-          {props.provenance}. {t('nothingEstimated')}
-        </p>
+        {props.note && <p className="text-muted-foreground mt-3 text-small">{props.note}.</p>}
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
           <section className="border-line bg-card rounded-2xl border p-5 shadow-card">

@@ -109,7 +109,7 @@ test.describe('Report period: any dates, added up from the published books', () 
     await expect(page.getByText('$11,000.00').first()).toBeVisible();
     await expect(page.getByText('$4,200.00').first()).toBeVisible();
     await expect(page.getByText('$6,800.00').first()).toBeVisible();
-    await expect(page.getByText(/added up from your published statements and General Ledger/)).toBeVisible();
+    await expect(page.getByText(/added up from your published statements and General Ledger/i)).toBeVisible();
 
     // QuickBooks' controls, and no Monthly · Quarterly · Annual toggle.
     const bar = page.getByRole('group', { name: 'Report period' });
@@ -160,7 +160,7 @@ test.describe('Report period: any dates, added up from the published books', () 
     // Whole months need no ledger: the two months together are their statements added.
     await page.goto(`/statements/profit-and-loss?period=${earlier.start}_${last.end}`);
     await expect(page.getByText('$22,000.00').first()).toBeVisible();
-    await expect(page.getByText(/added up from your published statements(?! and)/)).toBeVisible();
+    await expect(page.getByText(/added up from your published statements(?! and)/i)).toBeVisible();
   });
 
   test('another business gets nothing from the range routes', async ({ page }) => {

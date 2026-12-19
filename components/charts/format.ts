@@ -68,6 +68,19 @@ export function moneyAxisWidth(values: readonly (number | null)[], currency: str
 }
 
 /**
+ * The same room for a chart that names its own ticks: no more than those
+ * labels take, so the plot starts under the card's title. Nothing is guessed
+ * here, so the advances are Inter's own at 12px: 8 for a digit, a sign or a
+ * letter, 4 for a point.
+ */
+const TICK_OFFSET_PX = 8;
+
+export function tickLabelWidth(ticks: readonly number[], currency: string): number {
+  const widest = Math.max(0, ...ticks.map((tick) => [...compactMoney(tick, currency)].reduce((sum, char) => sum + (/[.,]/.test(char) ? 4 : 8), 0)));
+  return widest + TICK_OFFSET_PX;
+}
+
+/**
  * What a ResponsiveContainer assumes before it has measured its box. Recharts'
  * own default is -1 × -1, which it then warns about on every mount; one pixel
  * draws nothing visible and is replaced on the first measurement.

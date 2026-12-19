@@ -9,10 +9,13 @@ import type { IncomeExpensePoint } from './plot/IncomeExpensePlot';
 
 export type { IncomeExpensePoint };
 
-// Income against expenses over the published Profit & Loss periods, drawn as
-// two soft areas per the owner's reference (~/Desktop/mia.png): a dark line for
+// Income against what it cost over the published Profit & Loss periods, drawn as
+// soft areas per the owner's reference (~/Desktop/mia.png): a dark line for
 // income, a lighter one for expenses, gradient fills, horizontal grid only, and
-// a solid tooltip card. Both series come from the same statement, so nothing is
+// a solid tooltip card. Cost of goods sold stands on top of operating expenses
+// (owner, 2026-12-19), so the gap up to income is what was left; their sum is a
+// figure no statement prints, so it is drawn and never written. A business with
+// no cost of sales has two areas. Every series comes from the same statement: nothing is
 // mixed across sources (spec §3). A period whose statement does not print a
 // total is left out by the caller rather than plotted as zero.
 //
@@ -33,6 +36,8 @@ export function IncomeExpenseChart({
   summary: string;
 }) {
   const t = useTranslations('Overview');
+  const read = (name: string, cents: number | null) => `${name} ${cents === null ? '—' : fullMoney(cents, currency)}`;
+  const hasCogs = points.some((point) => point.cogsCents !== null);
 
   return (
     <figure>
@@ -46,7 +51,11 @@ export function IncomeExpenseChart({
           {points
             .map(
               (point) =>
-                `${point.label}: ${t('seriesIncome')} ${point.incomeCents === null ? '—' : fullMoney(point.incomeCents, currency)}, ${t('seriesExpense')} ${point.expenseCents === null ? '—' : fullMoney(point.expenseCents, currency)}`,
+                `${point.label}: ${[
+                  read(t('seriesIncome'), point.incomeCents),
+                  ...(hasCogs ? [read(t('seriesCogs'), point.cogsCents)] : []),
+                  read(t('seriesExpense'), point.expenseCents),
+                ].join(', ')}`,
             )
             .join('. ')}
         </span>

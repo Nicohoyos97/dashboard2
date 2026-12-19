@@ -16,6 +16,7 @@ export function PortalPage({
   filters,
   controls,
   actions,
+  actionsFromMd = false,
   children,
 }: {
   title: string;
@@ -26,6 +27,8 @@ export function PortalPage({
   /** @deprecated Same slot as `filters`; kept for the pages that predate it. */
   controls?: React.ReactNode;
   actions?: React.ReactNode;
+  /** The actions show from `md` up only: below it their empty row goes too. */
+  actionsFromMd?: boolean;
   children: React.ReactNode;
 }) {
   const left = filters ?? controls;
@@ -35,7 +38,7 @@ export function PortalPage({
       {(left || actions) && (
         <div className="mt-5 flex flex-wrap items-center gap-2.5 print:hidden">
           {left && <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2.5">{left}</div>}
-          {actions && <div className="flex flex-wrap items-center gap-2.5 sm:ml-auto">{actions}</div>}
+          {actions && <div className={`flex flex-wrap items-center gap-2.5 sm:ml-auto${actionsFromMd ? ' max-md:hidden' : ''}`}>{actions}</div>}
         </div>
       )}
       {children}
