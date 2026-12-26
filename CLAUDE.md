@@ -1,4 +1,4 @@
-# Hoyos Baker — Client Portal (Dashboard 2.0)
+# HoyosBaker — Client Portal (Dashboard 2.0)
 
 > **Domain:** `app.hoyosbaker.com`
 > **Purpose:** Two connected experiences for an accounting firm. **Client Portal** — business owners see interactive Profit & Loss and Balance Sheet statements, expenses, income/sales-tax status, reminders, original-document downloads, and ask **Nick**, a permission-aware AI financial assistant. **Firm Admin Portal** — the firm uploads and reviews documents (bank statements, P&L, Balance Sheet, tax filings, CSV exports), corrects extractions, publishes reports, and manages clients. **No QuickBooks integration.**
@@ -128,7 +128,7 @@ Two things to know before you touch a color here.
 
 **The blue is split by role (since 2026-10-19).** The brand's rule: `#2d6cff` is the identity blue and governs *form*; `#2563eb` enters when the blue **is** text below 18px, because `#2d6cff` measures 4.47:1 and AA asks 4.5. `app/globals.css` now carries three utilities: `brand` (`#2d6cff`: rings, borders, checkboxes, icon-only buttons), `blue` (`#2563eb`: solid fills that carry a white label, since white on `#2d6cff` is that same 4.47:1 and 15px semibold is not large text under WCAG) and `link` (text: `#2563eb` light, `#60a5fa` dark, where `#2563eb` measured 3.34:1 on a card). Write `text-link` for blue text, `bg-blue` for a labelled fill, `ring-brand`/`border-brand` for the rest — never a hex. DESIGN.md → Colors has the detail.
 
-**Naming**, in every user-facing string: **Hoyos Baker**, with a space. The ampersand form, **Hoyos & Baker Consulting LLC**, is the legal entity and appears only on legal surfaces — terms, privacy, contracts, invoice and report footers, `schema.org`. Never `HoyosBaker` joined, never `Hoyos-Baker`, never `HB`.
+**Naming**, in every user-facing string: **HoyosBaker**, one word (the owner's decision, 2026-12-25: "vamos a usar HoyosBaker no Hoyos Baker"; until that day this rule said the opposite). The ampersand form, **Hoyos & Baker Consulting LLC**, is the legal entity and appears only on legal surfaces — terms, privacy, contracts, invoice and report footers, `schema.org`. Never `Hoyos Baker` with a space, never `Hoyos-Baker`, never `HB`. The firm row's `name` in the database is not shown on any screen and was left alone.
 
 **No inline hex.** If a value isn't in the tokens, the question is whether the value is wrong or the system is missing a token; the answer is never a hex literal in a component.
 

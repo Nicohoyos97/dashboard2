@@ -176,8 +176,8 @@ describe('report HTML', () => {
     expect(out).toContain('To Whom It May Concern:');
     expect(out).toContain('has not been audited or reviewed');
     expect(out).toContain('Nicolas Hoyos Restrepo');
-    expect(out).toContain('Account Specialist · Hoyos Baker');
-    expect(out).toContain('Prepared by Hoyos Baker · Nicolas Hoyos Restrepo, Account Specialist');
+    expect(out).toContain('Account Specialist · HoyosBaker');
+    expect(out).toContain('Prepared by HoyosBaker · Nicolas Hoyos Restrepo, Account Specialist');
     expect(out).toContain('Enclosure: Profit &amp; Loss Statement');
   });
 

@@ -78,7 +78,7 @@ const CATEGORIES = [
   { name: 'Coffee & supplies', kind: 'cogs' as const, is_fixed: false, vendor: 'Cafe Import Co', monthly: 6400 },
   { name: 'Marketing', kind: 'marketing' as const, is_fixed: false, vendor: 'Meta Platforms', monthly: 900 },
   { name: 'Software', kind: 'operating' as const, is_fixed: true, vendor: 'Toast POS', monthly: 380 },
-  { name: 'Professional services', kind: 'professional_services' as const, is_fixed: true, vendor: 'Hoyos Baker', monthly: 650 },
+  { name: 'Professional services', kind: 'professional_services' as const, is_fixed: true, vendor: 'HoyosBaker', monthly: 650 },
   { name: 'Utilities', kind: 'operating' as const, is_fixed: false, vendor: 'FPL', monthly: 720 },
 ];
 

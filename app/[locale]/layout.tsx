@@ -15,7 +15,7 @@ import { inter } from '../fonts';
 import '../globals.css';
 
 export const metadata: Metadata = {
-  title: 'Hoyos Baker — Client Portal',
+  title: 'HoyosBaker — Client Portal',
   description:
     'Secure client portal for bookkeeping & tax clients: financial statements, documents, and Nick, your AI financial assistant.',
   // The staircase mark: the same files hoyosbaker.com serves (its favicon.png

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 
 // Logo + optional portal badge, used by the sidebar and the mobile top bar of
-// both portals. The lockup is the stacked Hoyos Baker · Client Portal artwork
+// both portals. The lockup is the stacked HoyosBaker · Client Portal artwork
 // the owner supplied (2026-12-17), 355×148, so it is sized by height and left
 // to find its own width — at h-10 it comes to ~96 px. (It shipped at h-14,
 // ~134 px, and read far too big in the sidebar and the phone's drawer.)
@@ -48,7 +48,7 @@ export function Brand({
   // rather than growing the bar.
   const layout = compact ? '-ml-2 flex h-10 items-center gap-2 px-1' : 'flex flex-col items-start gap-1.5';
   return (
-    <Link href={href} className={layout} aria-label="Hoyos Baker">
+    <Link href={href} className={layout} aria-label="HoyosBaker">
       {compact
         ? MARKS.map((mark) => (
             <Image

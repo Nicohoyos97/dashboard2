@@ -1,4 +1,4 @@
-# KILL-PDF — Hoyos Baker Report Design Standard
+# KILL-PDF — HoyosBaker Report Design Standard
 
 Binding spec for ALL client-facing financial documents (Profit & Loss, Balance Sheets, Sales Taxes, Income Taxes, and any other report). Always light theme. Always letter size, print-ready via doc-page.
 
@@ -16,9 +16,9 @@ Binding spec for ALL client-facing financial documents (Profit & Loss, Balance S
 - Signature: `https://hoyosbaker.com/assets/nicolas-hoyos-signature.png` (~170–190px wide, multiply)
 
 ## Identity
-- Nicolas Hoyos Restrepo — Account Specialist · Hoyos Baker
+- Nicolas Hoyos Restrepo — Account Specialist · HoyosBaker
 - Tel: (773) 416-9438 · Email: nicolas.hoyos@hoyosbaker.com · hoyosbaker.com
-- Team sender: "Hoyos Baker Team — Business Services Department" · info@hoyosbaker.com
+- Team sender: "HoyosBaker Team — Business Services Department" · info@hoyosbaker.com
 
 ## Document structure (every report)
 1. **Page 1 — Cover letter**, after `P&L Cover Letter Template.dc.html` (padding 0.75in 0.9in 0.55in):
@@ -28,7 +28,7 @@ Binding spec for ALL client-facing financial documents (Profit & Loss, Balance S
    - "To Whom It May Concern:", the enclosure paragraph (what, for whom, for when, on what basis, and what it summarizes — cash and accrual say different things), the review request (14.5px, line-height 1.62)
    - 4 KPI cards in a grid (1px `#DDE6F2` border, radius 6px; last card = key figure, bg `#F4F8FD`, negative in red)
    - The compilation paragraph: compiled from the client's information, not audited or reviewed
-   - Signature block pinned at bottom-left: "Sincerely," + signature image + 1px navy rule + name (bold navy) + "Account Specialist · Hoyos Baker" + Tel / Email on separate lines
+   - Signature block pinned at bottom-left: "Sincerely," + signature image + 1px navy rule + name (bold navy) + "Account Specialist · HoyosBaker" + Tel / Email on separate lines
    - Footer row: "Prepared by …" left, "Enclosure: {document}" right, 1px `#E3EAF4` top border, 10.5px
 2. **Statement pages** (padding ~0.55–0.65in 0.8in):
    - First statement page header: company name (16px, 800, navy), report title (26px, 700, blue), period + basis (13px), logo right (~46px), 3px navy bottom border
@@ -42,8 +42,8 @@ Binding spec for ALL client-facing financial documents (Profit & Loss, Balance S
    - Key subtotal band (e.g. GROSS PROFIT): bg `#EAF3FC`, radius 5px, 800 navy
    - Final band (NET INCOME / TAX DUE / TOTAL): navy bg, white, 15px, 800, radius 5px
 4. **Never cram**: rows stay ≥13px — add a new page instead of shrinking type. Split long sections ("EXPENSES (CONTINUED)").
-5. **Footers** every statement page: left "Prepared by Hoyos Baker · Nicolas Hoyos Restrepo, Account Specialist"; right "Page X of Y · Cash Basis · All amounts in USD" (or "Continued on next page"); 1px `#E3EAF4` top border, 10.5px.
-6. **Last page**: centered signature block after the final band — signature image, 1px navy rule, name, "Account Specialist · Hoyos Baker".
+5. **Footers** every statement page: left "Prepared by HoyosBaker · Nicolas Hoyos Restrepo, Account Specialist"; right "Page X of Y · Cash Basis · All amounts in USD" (or "Continued on next page"); 1px `#E3EAF4` top border, 10.5px.
+6. **Last page**: centered signature block after the final band — signature image, 1px navy rule, name, "Account Specialist · HoyosBaker".
 
 ## Tweaks (standard props)
 - `basis`: enum "Cash Basis" / "Accrual Basis"

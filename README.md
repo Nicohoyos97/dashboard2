@@ -1,4 +1,4 @@
-# Hoyos Baker — Client Portal (Dashboard 2.0)
+# HoyosBaker — Client Portal (Dashboard 2.0)
 
 Client Portal + Firm Admin Portal for an accounting firm. The firm uploads financial documents; clients see interactive statements, expenses, taxes, reminders, original downloads, and ask **Nick**, an AI financial assistant. Multi-tenant on Supabase RLS. No QuickBooks integration.
 
@@ -34,4 +34,4 @@ Read [`CLAUDE.md`](./CLAUDE.md) first, then [`INITIAL_PROMPT.md`](./INITIAL_PROM
 
 ## License
 
-Proprietary — © Hoyos Baker 2026.
+Proprietary — © HoyosBaker 2026.

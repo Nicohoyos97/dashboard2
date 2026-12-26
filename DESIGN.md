@@ -1,5 +1,5 @@
 ---
-name: Hoyos Baker Client Portal
+name: HoyosBaker Client Portal
 description: Visual system of the client and firm portals. Tokens live in app/globals.css (@theme); this file is the human description of them.
 colors:
   brand_identity: "#2D6CFF"
@@ -43,7 +43,7 @@ spacing:
   section_gap: 24px
 ---
 
-# Design System: Hoyos Baker Client Portal
+# Design System: HoyosBaker Client Portal
 
 ## 1. Overview
 

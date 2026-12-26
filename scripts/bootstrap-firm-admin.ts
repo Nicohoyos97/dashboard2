@@ -3,7 +3,7 @@
 // self-provisions firm roles. Runs with the service role from .env.local (or
 // the environment), locally or against the cloud project.
 //
-//   pnpm firm:admin -- <email> [--password <pw>] [--firm "Hoyos Baker"]
+//   pnpm firm:admin -- <email> [--password <pw>] [--firm "HoyosBaker"]
 //
 // If the user does not exist yet, pass --password to create it (confirmed);
 // otherwise sign up first (Google or email) and re-run.
@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   if (!firm) {
     const { data, error } = await admin
       .from('firms')
-      .insert({ name: arg('--firm') ?? 'Hoyos Baker' })
+      .insert({ name: arg('--firm') ?? 'HoyosBaker' })
       .select('id, name')
       .single();
     if (error || !data) throw new Error(`insert firm: ${error?.message}`);

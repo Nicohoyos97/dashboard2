@@ -161,7 +161,7 @@ otp_expiry = 3600
 # The cloud project does not read this file: the same subject and HTML are
 # pasted in Authentication → Emails → Invite user.
 [auth.email.template.invite]
-subject = "{{ if eq .Data.locale \"es\" }}Tu invitación al portal de Hoyos Baker{{ else }}Your invitation to the Hoyos Baker client portal{{ end }}"
+subject = "{{ if eq .Data.locale \"es\" }}Tu invitación al portal de HoyosBaker{{ else }}Your invitation to the HoyosBaker client portal{{ end }}"
 content_path = "./supabase/templates/invite.html"
 
 [auth.sms]

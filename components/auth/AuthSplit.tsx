@@ -40,7 +40,7 @@ export function AuthSplit({ children }: { children: React.ReactNode }) {
                 header sizes (~130px wide at 40); only the light one preloads. */}
             <Image
               src="/brand/hoyos-baker-steps.png"
-              alt="Hoyos Baker"
+              alt="HoyosBaker"
               width={397}
               height={122}
               sizes="130px"
@@ -49,7 +49,7 @@ export function AuthSplit({ children }: { children: React.ReactNode }) {
             />
             <Image
               src="/brand/hoyos-baker-steps-dark.png"
-              alt="Hoyos Baker"
+              alt="HoyosBaker"
               width={397}
               height={122}
               sizes="130px"

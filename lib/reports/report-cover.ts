@@ -32,7 +32,7 @@ export type CoverInput = {
   kpis: readonly KpiCard[];
 };
 
-/** "Prepared by Hoyos Baker · Nicolas Hoyos Restrepo, Account Specialist" — the cover and every statement page. */
+/** "Prepared by HoyosBaker · Nicolas Hoyos Restrepo, Account Specialist" — the cover and every statement page. */
 export function preparedBy(labels: ReportLabels): string {
   return fillTemplate(labels.footerLeft, {
     firm: FIRM.name,

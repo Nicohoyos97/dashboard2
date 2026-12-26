@@ -1,4 +1,4 @@
-// The Hoyos Baker report design standard (KILL-PDF.md), as constants.
+// The HoyosBaker report design standard (KILL-PDF.md), as constants.
 //
 // These are the firm's document colours and identity, deliberately NOT the
 // app's screen tokens: the portal is blue #2563EB on white cards, a client
@@ -23,7 +23,7 @@ export const BRAND = {
 } as const;
 
 export const FIRM = {
-  name: 'Hoyos Baker',
+  name: 'HoyosBaker',
   tagline: 'Bookkeeping & Accounting',
   site: 'hoyosbaker.com',
   siteUrl: 'https://hoyosbaker.com',

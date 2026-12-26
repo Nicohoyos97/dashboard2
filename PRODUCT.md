@@ -8,7 +8,7 @@ product
 
 Two audiences, one firm.
 
-- **Business owners** (clients of Hoyos Baker) with no accounting background. They open the portal a few times a month, usually after the accountant publishes a statement, on a laptop at the office or a phone between jobs. Job to be done: "How is my business doing, what changed, what do I owe and when?" without having to call the accountant.
+- **Business owners** (clients of HoyosBaker) with no accounting background. They open the portal a few times a month, usually after the accountant publishes a statement, on a laptop at the office or a phone between jobs. Job to be done: "How is my business doing, what changed, what do I owe and when?" without having to call the accountant.
 - **The firm's master admin** (an accountant) who uses the admin portal daily as a work queue: upload documents, correct extractions, reconcile, publish, manage clients.
 
 Both are in a task. Nobody browses this product for pleasure.
