@@ -63,10 +63,10 @@ export async function ProfitAndLossView(props: ProfitAndLossViewProps) {
           <MetricCards
             currency={report.currency}
             items={[
-              { kind: 'money', label: t('revenue'), metric: metrics.revenue, upIsGood: true, trend: sparks.revenue },
-              { kind: 'money', label: t('grossProfit'), metric: metrics.grossProfit, upIsGood: true, trend: sparks.grossProfit },
-              { kind: 'money', label: t('operatingExpenses'), metric: metrics.operatingExpenses, upIsGood: false, trend: sparks.operatingExpenses },
-              { kind: 'money', label: t('netIncome'), metric: metrics.netIncome, upIsGood: true, trend: sparks.netIncome },
+              { kind: 'money', label: t('revenue'), means: t('meansRevenue'), metric: metrics.revenue, upIsGood: true, trend: sparks.revenue },
+              { kind: 'money', label: t('grossProfit'), means: t('meansGrossProfit'), metric: metrics.grossProfit, upIsGood: true, trend: sparks.grossProfit },
+              { kind: 'money', label: t('operatingExpenses'), means: t('meansOperatingExpenses'), metric: metrics.operatingExpenses, upIsGood: false, trend: sparks.operatingExpenses },
+              { kind: 'money', label: t('netIncome'), means: t('meansNetIncome'), metric: metrics.netIncome, upIsGood: true, trend: sparks.netIncome },
             ]}
             secondary={[
               { kind: 'money', label: t('cogs'), metric: metrics.cogs, upIsGood: false },

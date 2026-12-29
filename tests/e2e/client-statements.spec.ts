@@ -64,6 +64,16 @@ test.describe('Client portal: Profit & Loss and Balance Sheet', () => {
     await expect(page.getByText(money(netIncome)).first()).toBeVisible();
     await expect(page.getByText(money(revenue)).first()).toBeVisible();
 
+    // Each headline card says what its figure means: on hover, and on a click
+    // (Radix alone closes a tooltip on click, which left phones with nothing).
+    const meaning = page.getByRole('button', { name: 'What does Gross profit mean?' });
+    await meaning.hover();
+    await expect(page.getByRole('tooltip')).toContainText('left from your sales');
+    await meaning.click();
+    await expect(page.getByRole('tooltip')).toContainText('left from your sales');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('tooltip')).toHaveCount(0);
+
     // Rows: hover/click opens the drawer with the line's figures (§14.8).
     const rentRow = page.getByRole('row', { name: /^Rent/ });
     await rentRow.hover();

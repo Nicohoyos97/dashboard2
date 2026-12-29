@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { Sparkline } from '@/components/charts/Sparkline';
 import { DeltaPill, deltaTone } from '@/components/dashboard/DeltaPill';
+import { InfoTip } from '@/components/dashboard/InfoTip';
 import type { Metric, MetricReason, Ratio } from '@/lib/reports/types';
 import { formatCents } from '@/lib/money';
 
@@ -9,9 +10,11 @@ import { formatCents } from '@/lib/money';
  * `trend` is the figure across the published periods, oldest first — real
  * totals only. A card that is given one draws it the way the Overview's KPI
  * cards do; a card that is not a series (no `trend`) draws nothing.
+ * `means` is what the figure is, in plain words, behind an info icon beside
+ * the label of a headline card.
  */
 export type MetricCardItem =
-  | { kind: 'money'; label: string; metric: Metric; upIsGood: boolean; trend?: readonly number[] }
+  | { kind: 'money'; label: string; means?: string; metric: Metric; upIsGood: boolean; trend?: readonly number[] }
   | { kind: 'ratio'; label: string; ratio: Ratio; upIsGood: boolean; format: 'pct' | 'x'; trend?: readonly number[] };
 
 type Resolved = {
@@ -94,7 +97,14 @@ export async function MetricCards({
           const trend = item.trend;
           return (
             <article key={item.label} className="border-line bg-card relative flex flex-col overflow-hidden rounded-2xl border p-4 shadow-card sm:p-5">
-              <p className="text-muted-foreground text-small leading-snug font-medium">{item.label}</p>
+              {item.kind === 'money' && item.means ? (
+                <p className="text-muted-foreground flex items-start gap-0.5 text-small leading-snug font-medium sm:gap-1">
+                  <span className="min-w-0 pt-0.5">{item.label}</span>
+                  <InfoTip text={item.means} label={t('whatIs', { label: item.label })} />
+                </p>
+              ) : (
+                <p className="text-muted-foreground text-small leading-snug font-medium">{item.label}</p>
+              )}
               {value === null ? (
                 <p className="text-muted-foreground mt-1.5 text-small leading-snug">{reasonText(item.kind === 'money' ? item.metric.reason : item.ratio.reason)}</p>
               ) : (

@@ -36,9 +36,12 @@ export function PortalPage({
     <main className="mx-auto w-full max-w-[1200px] px-4 pt-6 pb-12 sm:px-6 md:px-10 md:pt-9">
       <PageHeading title={title} lede={lede} leading={leading} />
       {(left || actions) && (
-        <div className="mt-5 flex flex-wrap items-center gap-2.5 print:hidden">
+        // Bottom-aligned: a filter carries its label above the field, so centring
+        // would float the actions above the row of fields.
+        <div className="mt-5 flex flex-wrap items-end gap-2.5 print:hidden">
           {left && <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2.5">{left}</div>}
-          {actions && <div className={`flex flex-wrap items-center gap-2.5 sm:ml-auto${actionsFromMd ? ' max-md:hidden' : ''}`}>{actions}</div>}
+          {/* The space before the expression matters: Tailwind does not see a class glued to it. */}
+          {actions && <div className={`flex flex-wrap items-center gap-2.5 sm:ml-auto ${actionsFromMd ? 'max-md:hidden' : ''}`}>{actions}</div>}
         </div>
       )}
       {children}
