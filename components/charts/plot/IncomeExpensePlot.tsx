@@ -14,6 +14,8 @@ export type IncomeExpensePoint = {
   incomeCents: number | null;
   cogsCents: number | null;
   expenseCents: number | null;
+  /** The net income the statement prints: said in the tooltip, never drawn. */
+  netCents: number | null;
 };
 
 /** Five, as Recharts draws by default. */
@@ -37,6 +39,7 @@ export function IncomeExpensePlot({ points, currency }: { points: IncomeExpenseP
     income: point.incomeCents,
     cogs: point.cogsCents,
     expense: point.expenseCents,
+    net: point.netCents,
   }));
   const hasCogs = points.some((point) => point.cogsCents !== null);
   const heights = points.flatMap((p) => [p.incomeCents ?? 0, p.expenseCents ?? 0, (p.expenseCents ?? 0) + (p.cogsCents ?? 0)]);
@@ -80,6 +83,9 @@ export function IncomeExpensePlot({ points, currency }: { points: IncomeExpenseP
               .filter((entry) => typeof entry.value === 'number')
               .sort((a, b) => READ_ORDER.indexOf(String(a.dataKey)) - READ_ORDER.indexOf(String(b.dataKey)));
             if (!active || rows.length === 0) return null;
+            // The costs are stacked, so the gap under the income line is the
+            // answer the reader is after: say it (owner, 2026-12-30).
+            const net: unknown = payload?.[0]?.payload?.net;
             return (
               <div className="rounded-xl bg-[var(--chart-tooltip-bg)] px-3.5 py-2.5 text-white shadow-float">
                 {rows.map((entry) => (
@@ -93,6 +99,12 @@ export function IncomeExpensePlot({ points, currency }: { points: IncomeExpenseP
                     </span>
                   </p>
                 ))}
+                {typeof net === 'number' && (
+                  <p className="mt-2 border-t border-white/20 pt-2">
+                    <span className="block text-caption text-white/70">{t(net < 0 ? 'chartLost' : 'chartKept')}</span>
+                    <span className="block text-heading leading-tight font-bold tabular-nums">{fullMoney(Math.abs(net), currency)}</span>
+                  </p>
+                )}
                 {typeof label === 'string' && <p className="mt-1.5 text-caption text-white/70">{label}</p>}
               </div>
             );

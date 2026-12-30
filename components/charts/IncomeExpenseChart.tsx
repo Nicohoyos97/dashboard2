@@ -55,6 +55,7 @@ export function IncomeExpenseChart({
                   read(t('seriesIncome'), point.incomeCents),
                   ...(hasCogs ? [read(t('seriesCogs'), point.cogsCents)] : []),
                   read(t('seriesExpense'), point.expenseCents),
+                  ...(point.netCents === null ? [] : [read(t(point.netCents < 0 ? 'chartLost' : 'chartKept'), Math.abs(point.netCents))]),
                 ].join(', ')}`,
             )
             .join('. ')}

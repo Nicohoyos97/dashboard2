@@ -231,6 +231,8 @@
     "seriesIncome": "Ingresos",
     "seriesCogs": "Costo del producto",
     "seriesExpense": "Gastos operativos",
+    "chartKept": "Te quedó",
+    "chartLost": "Perdiste",
     "incomeTaxTitle": "Impuesto sobre la renta, proyectado",
     "incomeTaxLede": "Lo que tu contador espera para el año, y lo que se ha pagado.",
     "incomeTaxLedeYear": "Año fiscal {year} — lo que tu contador espera, y lo que se ha pagado.",

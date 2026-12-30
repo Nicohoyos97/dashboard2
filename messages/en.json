@@ -231,6 +231,8 @@
     "seriesIncome": "Revenue",
     "seriesCogs": "Cost of goods sold",
     "seriesExpense": "Operating expenses",
+    "chartKept": "You kept",
+    "chartLost": "You lost",
     "incomeTaxTitle": "Income tax, projected",
     "incomeTaxLede": "What your accountant expects for the year, and what has been paid.",
     "incomeTaxLedeYear": "Tax year {year} — what your accountant expects, and what has been paid.",

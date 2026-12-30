@@ -54,7 +54,7 @@ export type OverviewFigures = {
   cards: Record<CardKey, OverviewCard>;
   /** Where the figures came from, for the cards' "how is this calculated". */
   source: 'document' | 'entry' | 'range' | 'range_ledger';
-  incomeExpense: { label: string; incomeCents: number | null; cogsCents: number | null; expenseCents: number | null }[];
+  incomeExpense: { label: string; incomeCents: number | null; cogsCents: number | null; expenseCents: number | null; netCents: number | null }[];
   expenses: { label: string; cents: number; href?: string }[];
   /** What the insight rules read for the period on screen, and the periods before it. */
   pnl: PnlInput | undefined;
@@ -175,7 +175,7 @@ export async function overviewFromReport(context: Context, report: ReportRow): P
       const expense = trend[index]?.operatingExpenses.current?.cents ?? null;
       return income === null && cogs === null && expense === null
         ? []
-        : [{ label: periodLabel(r.periodStart, r.periodEnd, kind, locale), incomeCents: income, cogsCents: cogs, expenseCents: expense }];
+        : [{ label: periodLabel(r.periodStart, r.periodEnd, kind, locale), incomeCents: income, cogsCents: cogs, expenseCents: expense, netCents: trend[index]?.netIncome.current?.cents ?? null }];
     }),
     expenses: withLinks(leafItems(findSection(roots, PNL_SYNONYMS.operatingExpenses)), links),
     pnl: { current, lines: roots, ...(prior ? { prior, priorLines: priorRoots } : {}) },
@@ -243,6 +243,7 @@ export async function overviewFromRange(context: Context, requested: PeriodRange
             incomeCents: piece.metrics.revenue.current?.cents ?? null,
             cogsCents: piece.metrics.cogs.current?.cents ?? null,
             expenseCents: piece.metrics.operatingExpenses.current?.cents ?? null,
+            netCents: piece.metrics.netIncome.current?.cents ?? null,
           }))
         : [],
     expenses: withLinks(leafItems(findSection(figures.current, PNL_SYNONYMS.operatingExpenses)), compositionLinks(figures.current, figures.links)),
